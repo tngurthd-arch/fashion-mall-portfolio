@@ -312,10 +312,10 @@ button {
   transition: opacity 0.18s ease;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.12) 0%,
     rgba(0, 0, 0, 0) 28%,
     rgba(0, 0, 0, 0) 78%,
-    rgba(0, 0, 0, 0.18) 100%
+    rgba(0, 0, 0, 0.16) 100%
   );
 }
 
@@ -337,21 +337,32 @@ button {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .swatch {
+  position: relative;
   width: 10px;
   height: 10px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(17, 17, 17, 0.35);
+  outline: none;
   cursor: pointer;
 }
 
 .swatch.active,
 .swatch.is-active {
-  outline: 1.5px solid #111111;
-  outline-offset: 2px;
+  border-color: #111111;
+  outline: none;
+}
+
+.swatch.active::after,
+.swatch.is-active::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid #111111;
+  pointer-events: none;
 }
 
 .color-label,
@@ -361,8 +372,8 @@ button {
   font-weight: 500;
   letter-spacing: 0.04em;
   color: #111111;
-  background: rgba(255, 255, 255, 0.82);
-  padding: 2px 5px;
+  background: none;
+  padding: 0;
 }
 
 .size-row {

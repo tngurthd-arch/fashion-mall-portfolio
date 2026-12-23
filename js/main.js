@@ -155,7 +155,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeMegaMenuNow();
 });
 
-// 3. 컬러칩 전환
+// 3. 컬러칩 / 스와치 전환 (이미지 & 컬러명 동기화)
 document.querySelectorAll('.color-dots').forEach((group) => {
   group.addEventListener('click', (e) => {
     const dot = e.target.closest('.dot');
@@ -165,45 +165,8 @@ document.querySelectorAll('.color-dots').forEach((group) => {
   });
 });
 
-// 4. 장바구니 드로어
-const cartDrawer = document.getElementById('cartDrawer');
-const cartBackdrop = document.getElementById('cartBackdrop');
-const cartOpenBtn = document.getElementById('cartOpenBtn');
-const cartCloseBtn = document.getElementById('cartCloseBtn');
-
-function toggleCart(open) {
-  if (!cartDrawer || !cartBackdrop) return;
-  cartDrawer.classList.toggle('is-open', open);
-  cartBackdrop.classList.toggle('is-open', open);
-  cartDrawer.setAttribute('aria-hidden', String(!open));
-}
-
-if (cartOpenBtn) cartOpenBtn.addEventListener('click', () => toggleCart(true));
-if (cartCloseBtn) cartCloseBtn.addEventListener('click', () => toggleCart(false));
-if (cartBackdrop) cartBackdrop.addEventListener('click', () => toggleCart(false));
-
-// 5. Swiper 초기화 (로드된 경우에만 동작)
-if (typeof Swiper !== 'undefined') {
-  if (document.querySelector('.hero-swiper')) {
-    new Swiper('.hero-swiper', {
-      loop: true,
-      speed: 700,
-      autoplay: { delay: 5000, disableOnInteraction: false },
-      pagination: { el: '.hero-pagination', clickable: true },
-      navigation: { nextEl: '.hero-next', prevEl: '.hero-prev' },
-    });
-  }
-
-  if (document.querySelector('.product-swiper')) {
-    new Swiper('.product-swiper', {
-      slidesPerView: 4,
-      spaceBetween: 20,
-      navigation: { nextEl: '.prod-next', prevEl: '.prod-prev' },
-      breakpoints: {
-        0: { slidesPerView: 1.4, spaceBetween: 12 },
-        640: { slidesPerView: 2.2, spaceBetween: 16 },
-        1024: { slidesPerView: 4, spaceBetween: 20 },
-      },
-    });
-  }
-}
+document.querySelectorAll('.product-card').forEach((card) => {
+  const imgEl = card.querySelector('.product-media img, .product-thumb img');
+  const labelEl = card.querySelector('.color-label');
+  const swatches = card.querySelectorAll('.swatch');
+  const defaultSrc = imgEl ? imgEl.getAttribute('

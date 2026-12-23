@@ -461,8 +461,7 @@ button {
 
 /* Journal (New & Trending과 동일한 컨테이너/패딩/간격 기준) */
 #journal .section-inner,
-.journal-section .section-inner,
-.journal-grid {
+.journal-section .section-inner {
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 32px;
@@ -733,7 +732,9 @@ button {
   .container,
   .section-inner,
   .hero-content,
-  .lookbook-hero-text {
+  .lookbook-hero-text,
+  #journal .section-inner,
+  .journal-section .section-inner {
     padding-left: 16px;
     padding-right: 16px;
   }

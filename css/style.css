@@ -62,6 +62,10 @@ button {
   background: var(--bg);
 }
 
+.section.container {
+  padding: 84px 32px;
+}
+
 .section-title {
   font-size: 31px;
   font-weight: 600;
@@ -217,7 +221,6 @@ button {
   text-underline-offset: 3px;
 }
 
-/* Hero */
 /* Hero Slider */
 .hero {
   position: relative;
@@ -227,6 +230,14 @@ button {
   min-height: 680px;
   max-height: 1400px;
   overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.hero.is-dragging {
+  cursor: grabbing;
 }
 
 .hero-track {
@@ -252,6 +263,8 @@ button {
   height: 100%;
   object-fit: cover;
   z-index: 0;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 .hero-dim {
@@ -289,6 +302,10 @@ button {
   opacity: 0.95;
 }
 
+.hero-content .btn-pill {
+  cursor: pointer;
+}
+
 /* 하단 점(인디케이터) */
 .hero-dots {
   position: absolute;
@@ -299,6 +316,7 @@ button {
   align-items: center;
   gap: 14px;
   z-index: 10;
+  cursor: pointer;
 }
 
 .hero-dot {
@@ -763,61 +781,3 @@ button {
   }
   .footer-top {
     flex-direction: column;
-    gap: 40px;
-  }
-  .footer-cols {
-    gap: 48px;
-  }
-}
-
-@media (max-width: 640px) {
-  .section,
-  .collection-section,
-  .journal-section {
-    padding: 64px 0;
-  }
-  .container,
-  .section-inner,
-  .hero-content,
-  .lookbook-hero-text {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-  .product-grid,
-  .product-grid-4,
-  .journal-grid,
-  .journal-side {
-    gap: 8px;
-  }
-  .split-banner {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .split-card {
-    height: 380px;
-  }
-  .lookbook-sub-grid {
-    grid-template-columns: 1fr;
-  }
-  .banner-overlay {
-    left: 24px;
-    bottom: 24px;
-  }
-}
-
-#journal .section-inner,
-.journal-section .section-inner {
-  max-width: var(--container-max) !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 32px !important;
-  padding-right: 32px !important;
-}
-
-@media (max-width: 640px) {
-  #journal .section-inner,
-  .journal-section .section-inner {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-  }
-}

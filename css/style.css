@@ -314,26 +314,46 @@ button {
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   z-index: 10;
-  cursor: pointer;
 }
 
 .hero-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* 비활성 점: 10px 꽉 찬 흰색 원 */
+.hero-dot::after {
+  content: '';
+  display: block;
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  box-sizing: border-box;
   background-color: #ffffff;
-  border: 2px solid #ffffff;
-  padding: 0;
-  transition: none;
+  border: 0;
+  box-sizing: border-box;
 }
 
-.hero-dot.is-active {
-  background-color: transparent !important;
-  border: 2px solid #ffffff !important;
-  transform: scale(1.2);
+/* 활성 점: 14px 외경 / 3px 흰색 테두리 / 8px 투명 구멍 링 */
+.hero-dot.is-active::after {
+  width: 14px;
+  height: 14px;
+  background-color: transparent;
+  border: 3px solid #ffffff;
 }
 
 /* Product Grid (4-col + Overlay) */
@@ -356,7 +376,7 @@ button {
   aspect-ratio: 2 / 3;
   background: #efefef;
   overflow: hidden;
-  isolation: isolate; /* 뒷판 배경이 바깥으로 번지지 않게 고정 */
+  isolation: isolate;
 }
 
 .product-thumb img,
@@ -365,7 +385,7 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  mix-blend-mode: multiply; /* 투명 배경만 #efefef로 보이고 불투명 사진 색감은 유지 */
+  mix-blend-mode: multiply;
   transition: transform 0.35s ease, opacity 0.25s ease;
 }
 
@@ -782,3 +802,64 @@ button {
   }
   .footer-top {
     flex-direction: column;
+    gap: 40px;
+  }
+  .footer-cols {
+    gap: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section,
+  .collection-section,
+  .journal-section {
+    padding: 64px 0;
+  }
+  .section.container {
+    padding: 64px 16px;
+  }
+  .container,
+  .section-inner,
+  .hero-content,
+  .lookbook-hero-text {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .product-grid,
+  .product-grid-4,
+  .journal-grid,
+  .journal-side {
+    gap: 8px;
+  }
+  .split-banner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .split-card {
+    height: 380px;
+  }
+  .lookbook-sub-grid {
+    grid-template-columns: 1fr;
+  }
+  .banner-overlay {
+    left: 24px;
+    bottom: 24px;
+  }
+}
+
+#journal .section-inner,
+.journal-section .section-inner {
+  max-width: var(--container-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+
+@media (max-width: 640px) {
+  #journal .section-inner,
+  .journal-section .section-inner {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}

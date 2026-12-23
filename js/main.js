@@ -173,7 +173,6 @@ document.querySelectorAll('.product-card').forEach((card) => {
   const defaultSrc = imgEl ? imgEl.getAttribute('src') : '';
   const defaultColor = card.dataset.defaultColor || (labelEl ? labelEl.textContent.trim() : '');
 
-  // 호버 이미지: data-hover-img가 있으면 우선 사용, 없으면 두 번째 스와치 이미지 자동 사용
   const fallbackHoverImg = swatches.length > 1 ? swatches[1].dataset.img : '';
   const hoverSrc = card.dataset.hoverImg || fallbackHoverImg;
 
@@ -223,7 +222,74 @@ if (cartOpenBtn) cartOpenBtn.addEventListener('click', () => toggleCart(true));
 if (cartCloseBtn) cartCloseBtn.addEventListener('click', () => toggleCart(false));
 if (cartBackdrop) cartBackdrop.addEventListener('click', () => toggleCart(false));
 
-// 5. Swiper 초기화 (로드된 경우에만 동작)
+// 5. 히어로 메인 배너 자동 스와이프 + 하단 점 인디케이터
+const heroSlider = document.getElementById('heroSlider');
+if (heroSlider) {
+  const track = heroSlider.querySelector('.hero-track');
+  const slides = heroSlider.querySelectorAll('.hero-slide');
+  const dots = heroSlider.querySelectorAll('.hero-dot');
+
+  let current = 0;
+  const total = slides.length;
+  const intervalTime = 4000;
+  let timer = null;
+
+  function goToSlide(index) {
+    if (!track || total === 0) return;
+    current = (index + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === current);
+    });
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (total > 1) {
+      timer = setInterval(() => goToSlide(current + 1), intervalTime);
+    }
+  }
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      goToSlide(i);
+      startAuto();
+    });
+  });
+
+  heroSlider.addEventListener('mouseenter', stopAuto);
+  heroSlider.addEventListener('mouseleave', startAuto);
+
+  let startX = 0;
+  heroSlider.addEventListener(
+    'touchstart',
+    (e) => {
+      startX = e.touches[0].clientX;
+      stopAuto();
+    },
+    { passive: true }
+  );
+
+  heroSlider.addEventListener('touchend', (e) => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      goToSlide(diff > 0 ? current + 1 : current - 1);
+    }
+    startAuto();
+  });
+
+  goToSlide(0);
+  startAuto();
+}
+
+// 6. Swiper 초기화 (로드된 경우에만 동작)
 if (typeof Swiper !== 'undefined') {
   if (document.querySelector('.hero-swiper')) {
     new Swiper('.hero-swiper', {

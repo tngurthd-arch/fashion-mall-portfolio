@@ -265,7 +265,7 @@ button {
   opacity: 0.95;
 }
 
-/* Product Grid (4-col + Overlay, 세로로 길게 2:3) */
+/* Product Grid (4-col + Overlay) */
 .product-grid,
 .product-grid-4 {
   display: grid;
@@ -414,7 +414,7 @@ button {
   color: var(--text-sub);
 }
 
-/* Split Campaign Banner (양옆 여백 없는 풀블리드 2열) */
+/* Split Campaign Banner (풀블리드 2열, 세로 줄인 버전) */
 .split-banner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -427,8 +427,9 @@ button {
 
 .split-card {
   position: relative;
-  aspect-ratio: 4 / 5;
-  min-height: 560px;
+  aspect-ratio: auto;
+  height: 580px;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -699,7 +700,7 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .split-card {
-    min-height: 520px;
+    height: 460px;
   }
   .journal-grid {
     grid-template-columns: 1fr;
@@ -734,7 +735,7 @@ button {
     gap: 8px;
   }
   .split-card {
-    min-height: 420px;
+    height: 380px;
   }
   .lookbook-sub-grid {
     grid-template-columns: 1fr;

@@ -1,102 +1,209 @@
-// 1. 스크롤 시 헤더 배경 전환
+// 1. Scroll Header (투명 -> 스크롤 시 솔리드)
 const header = document.getElementById('siteHeader');
-window.addEventListener('scroll', () => {
-  header.classList.toggle('scrolled', window.scrollY > 40);
-});
 
-// 2. 상품 카드 데이터 (시안 기준)
-const products = [
-  {
-    name: 'Crystallite Down Parka',
-    price: '₩900,000',
-    img: './assets/images/item-1.jpg',
-    showMeta: true,
-  },
-  {
-    name: 'Crystallite Down Parka',
-    price: '₩900,000',
-    img: './assets/images/item-2.jpg',
-    showMeta: false,
-  },
-  {
-    name: 'Crystallite Down Parka',
-    price: '₩900,000',
-    img: './assets/images/item-3.jpg',
-    showMeta: false,
-  },
-  {
-    name: 'Crystallite Down Parka',
-    price: '₩900,000',
-    img: './assets/images/item-4.jpg',
-    showMeta: false,
-  },
-];
+function handleHeaderScroll() {
+  if (!header) return;
+  if (window.scrollY > 40) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+}
 
-function renderProducts(targetId) {
-  const container = document.getElementById(targetId);
-  if (!container) return;
+window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+handleHeaderScroll();
 
-  container.innerHTML = products
+// 2. 헤더 카테고리 호버 -> 메가메뉴 오픈
+const megaMenus = {
+  men: [
+    {
+      title: 'FEATURED',
+      links: [
+        { label: 'New Arrivals', href: '#newTrending' },
+        { label: 'Shop All', href: '#fw26' },
+      ],
+    },
+    {
+      title: 'CATEGORY',
+      links: [
+        { label: 'Outerwear', href: '#fw26' },
+        { label: 'Tops', href: '#fw26' },
+        { label: 'Bottoms', href: '#fw26' },
+        { label: 'Accessories', href: '#fw26' },
+      ],
+    },
+    {
+      title: 'STYLE',
+      links: [
+        { label: 'Performance', href: '#journal' },
+        { label: 'Lifestyle', href: '#lookbook' },
+      ],
+    },
+  ],
+  women: [
+    {
+      title: 'FEATURED',
+      links: [
+        { label: 'New Arrivals', href: '#newTrending' },
+        { label: 'Shop All', href: '#fw26' },
+      ],
+    },
+    {
+      title: 'CATEGORY',
+      links: [
+        { label: 'Outerwear', href: '#fw26' },
+        { label: 'Tops', href: '#fw26' },
+        { label: 'Bottoms', href: '#fw26' },
+        { label: 'Accessories', href: '#fw26' },
+      ],
+    },
+    {
+      title: 'STYLE',
+      links: [
+        { label: 'Performance', href: '#journal' },
+        { label: 'Lifestyle', href: '#lookbook' },
+      ],
+    },
+  ],
+  journal: [
+    {
+      title: 'EDITORIAL',
+      links: [
+        { label: '테크놀로지로서의 옷', href: '#journal' },
+        { label: 'Outside Stories', href: '#lookbook' },
+      ],
+    },
+  ],
+  about: [
+    {
+      title: 'BRAND',
+      links: [
+        { label: 'Philosophy', href: '#lookbook' },
+        { label: 'Stores', href: '#lookbook' },
+      ],
+    },
+  ],
+  goldwin0: [
+    {
+      title: 'COLLECTION',
+      links: [
+        { label: 'Goldwin 0 Archive', href: '#split-banner' },
+        { label: 'Lookbook', href: '#lookbook' },
+      ],
+    },
+  ],
+};
+
+const navItems = document.querySelectorAll('.gnb .nav-item');
+const megaMenuEl = document.getElementById('megaMenu');
+const megaMenuInner = document.getElementById('megaMenuInner');
+let closeTimer = null;
+
+function openMegaMenu(key) {
+  const cols = megaMenus[key];
+  if (!header || !megaMenuEl || !megaMenuInner || !cols) return;
+
+  clearTimeout(closeTimer);
+  megaMenuInner.innerHTML = cols
     .map(
-      (item) => `
-      <article class="product-card">
-        <div class="product-thumb">
-          <img src="${item.img}" alt="${item.name}" />
-          ${
-            item.showMeta
-              ? `
-            <div class="color-swatches">
-              <span class="swatch active" style="background:#d9d9d9" data-color="Light Gray"></span>
-              <span class="swatch" style="background:#111111" data-color="Black"></span>
-            </div>
-            <span class="color-label">Light Gray</span>
-            <div class="size-row">
-              <span>S</span><span>M</span><span>L</span><span>XL</span>
-            </div>
-          `
-              : ''
-          }
-        </div>
-        <div class="product-badges">
-          <span class="badge-best">BEST</span>
-          <span class="badge-new">NEW</span>
-        </div>
-        <h3 class="product-name">${item.name}</h3>
-        <p class="product-price">${item.price}</p>
-      </article>
+      (col) => `
+      <div class="mega-col">
+        <h4>${col.title}</h4>
+        <ul>
+          ${col.links.map((l) => `<li><a href="${l.href}">${l.label}</a></li>`).join('')}
+        </ul>
+      </div>
     `
     )
     .join('');
 
-  // 컬러칩 클릭 시 활성 상태 + 라벨 변경
-  container.querySelectorAll('.product-card').forEach((card) => {
-    const swatches = card.querySelectorAll('.swatch');
-    const label = card.querySelector('.color-label');
-    swatches.forEach((sw) => {
-      sw.addEventListener('click', () => {
-        swatches.forEach((s) => s.classList.remove('active'));
-        sw.classList.add('active');
-        if (label) label.textContent = sw.dataset.color;
-      });
-    });
+  navItems.forEach((el) => el.classList.toggle('is-active', el.dataset.menu === key));
+  header.classList.add('menu-open');
+  megaMenuEl.setAttribute('aria-hidden', 'false');
+}
+
+function closeMegaMenuNow() {
+  if (!header || !megaMenuEl) return;
+  header.classList.remove('menu-open');
+  megaMenuEl.setAttribute('aria-hidden', 'true');
+  navItems.forEach((el) => el.classList.remove('is-active'));
+}
+
+function scheduleCloseMegaMenu() {
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(closeMegaMenuNow, 120);
+}
+
+navItems.forEach((item) => {
+  item.addEventListener('mouseenter', () => openMegaMenu(item.dataset.menu));
+  item.addEventListener('mouseleave', scheduleCloseMegaMenu);
+});
+
+if (megaMenuEl) {
+  megaMenuEl.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+  megaMenuEl.addEventListener('mouseleave', scheduleCloseMegaMenu);
+  megaMenuEl.addEventListener('click', (e) => {
+    if (e.target.closest('a')) closeMegaMenuNow();
   });
 }
 
-renderProducts('fw26Grid');
-renderProducts('trendingGrid');
+if (header) {
+  header.addEventListener('mouseleave', scheduleCloseMegaMenu);
+}
 
-// 3. 장바구니 드로어 열기/닫기
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeMegaMenuNow();
+});
+
+// 3. 컬러칩 전환
+document.querySelectorAll('.color-dots').forEach((group) => {
+  group.addEventListener('click', (e) => {
+    const dot = e.target.closest('.dot');
+    if (!dot) return;
+    group.querySelectorAll('.dot').forEach((d) => d.classList.remove('is-active'));
+    dot.classList.add('is-active');
+  });
+});
+
+// 4. 장바구니 드로어
+const cartDrawer = document.getElementById('cartDrawer');
+const cartBackdrop = document.getElementById('cartBackdrop');
 const cartOpenBtn = document.getElementById('cartOpenBtn');
 const cartCloseBtn = document.getElementById('cartCloseBtn');
-const cartDrawer = document.getElementById('cartDrawer');
-const drawerBackdrop = document.getElementById('drawerBackdrop');
 
 function toggleCart(open) {
-  cartDrawer.classList.toggle('open', open);
-  drawerBackdrop.classList.toggle('open', open);
+  if (!cartDrawer || !cartBackdrop) return;
+  cartDrawer.classList.toggle('is-open', open);
+  cartBackdrop.classList.toggle('is-open', open);
   cartDrawer.setAttribute('aria-hidden', String(!open));
 }
 
-cartOpenBtn.addEventListener('click', () => toggleCart(true));
-cartCloseBtn.addEventListener('click', () => toggleCart(false));
-drawerBackdrop.addEventListener('click', () => toggleCart(false));
+if (cartOpenBtn) cartOpenBtn.addEventListener('click', () => toggleCart(true));
+if (cartCloseBtn) cartCloseBtn.addEventListener('click', () => toggleCart(false));
+if (cartBackdrop) cartBackdrop.addEventListener('click', () => toggleCart(false));
+
+// 5. Swiper 초기화 (로드된 경우에만 동작)
+if (typeof Swiper !== 'undefined') {
+  if (document.querySelector('.hero-swiper')) {
+    new Swiper('.hero-swiper', {
+      loop: true,
+      speed: 700,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      pagination: { el: '.hero-pagination', clickable: true },
+      navigation: { nextEl: '.hero-next', prevEl: '.hero-prev' },
+    });
+  }
+
+  if (document.querySelector('.product-swiper')) {
+    new Swiper('.product-swiper', {
+      slidesPerView: 4,
+      spaceBetween: 20,
+      navigation: { nextEl: '.prod-next', prevEl: '.prod-prev' },
+      breakpoints: {
+        0: { slidesPerView: 1.4, spaceBetween: 12 },
+        640: { slidesPerView: 2.2, spaceBetween: 16 },
+        1024: { slidesPerView: 4, spaceBetween: 20 },
+      },
+    });
+  }
+}

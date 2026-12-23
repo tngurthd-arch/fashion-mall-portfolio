@@ -5,8 +5,8 @@
   --border: #e5e5e5;
   --footer-bg: #f5f5f5;
   --accent-red: #d32f2f;
-  --container-max: 1440px;
-  --gutter: 12px;
+  --container-max: 1872px;
+  --gutter: 16px;
 }
 
 *,
@@ -57,16 +57,16 @@ button {
 
 .section,
 .collection-section {
-  padding: 72px 0;
+  padding: 84px 0;
   background: var(--bg);
 }
 
 .section-title {
-  font-size: 24px;
+  font-size: 31px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text);
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 
 .btn-pill {
@@ -265,7 +265,7 @@ button {
   opacity: 0.95;
 }
 
-/* Product Grid (4-col + Overlay) */
+/* Product Grid (4-col + Overlay, +30% Scale) */
 .product-grid,
 .product-grid-4 {
   display: grid;
@@ -303,7 +303,7 @@ button {
 .product-overlay {
   position: absolute;
   inset: 0;
-  padding: 12px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -329,7 +329,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
 .color-swatches,
@@ -337,13 +337,13 @@ button {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .swatch {
   position: relative;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   padding: 0;
   border: 1px solid rgba(17, 17, 17, 0.35);
   outline: none;
@@ -368,7 +368,7 @@ button {
 .color-label,
 .size-list,
 .size-row {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: #111111;
@@ -378,23 +378,23 @@ button {
 
 .size-row {
   position: absolute;
-  bottom: 10px;
-  left: 12px;
+  bottom: 14px;
+  left: 16px;
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 .product-meta {
-  padding-top: 10px;
+  padding-top: 14px;
 }
 
 .product-badges {
   display: flex;
-  gap: 6px;
-  font-size: 9px;
+  gap: 8px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .badge-best { color: #111111; }
@@ -402,14 +402,14 @@ button {
 
 .product-name,
 .product-title {
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 400;
   color: #222222;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .product-price {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--text-sub);
 }
 

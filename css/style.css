@@ -314,44 +314,33 @@ button {
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 8px;
-  z-index: 10;
+  height: 14px;
+  gap: 10px;
+  z-index: 20;
+  pointer-events: auto;
 }
 
 .hero-dot {
-  position: relative;
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  padding: 0;
-  margin: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  appearance: none;
-  -webkit-appearance: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-/* 비활성 점: 10px 꽉 찬 흰색 원 */
-.hero-dot::after {
-  content: '';
-  display: block;
   width: 10px;
   height: 10px;
+  margin: 0 2px;
+  padding: 0;
   border-radius: 50%;
-  background-color: #ffffff;
   border: 0;
+  background-color: #ffffff;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  pointer-events: auto;
   box-sizing: border-box;
 }
 
-/* 활성 점: 14px 외경 / 3px 흰색 테두리 / 8px 투명 구멍 링 */
-.hero-dot.is-active::after {
+.hero-dot.is-active,
+.hero-dot.active {
   width: 14px;
   height: 14px;
+  margin: 0;
   background-color: transparent;
   border: 3px solid #ffffff;
 }

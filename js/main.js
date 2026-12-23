@@ -222,214 +222,232 @@ if (cartOpenBtn) cartOpenBtn.addEventListener('click', () => toggleCart(true));
 if (cartCloseBtn) cartCloseBtn.addEventListener('click', () => toggleCart(false));
 if (cartBackdrop) cartBackdrop.addEventListener('click', () => toggleCart(false));
 
-// 5. 히어로 메인 배너 (한 방향 무한 루프 + 자동 재생 + 마우스/터치 스와이프)
-const heroSlider = document.getElementById('heroSlider');
-if (heroSlider) {
+// 5. 히어로 메인 배너 (한 방향 무한 루프 + 자동 재생 + 마우스/터치 스와이프 + 점 클릭)
+function initHeroSlider() {
+  const heroSlider = document.getElementById('heroSlider');
+  if (!heroSlider || heroSlider.dataset.sliderInit === 'true') return;
+
   const track = heroSlider.querySelector('.hero-track');
-  const originalSlides = track ? Array.from(track.querySelectorAll('.hero-slide')) : [];
-  const dots = heroSlider.querySelectorAll('.hero-dot');
+  if (!track) return;
+
+  const originalSlides = Array.from(track.querySelectorAll('.hero-slide'));
+  const dots = Array.from(heroSlider.querySelectorAll('.hero-dot'));
   const total = originalSlides.length;
 
-  if (track && total > 1 && track.dataset.loopReady !== 'true') {
-    // 앞뒤에 복제 슬라이드 추가: [마지막 복제, 1, 2, 3, 첫번째 복제]
-    const firstClone = originalSlides[0].cloneNode(true);
-    const lastClone = originalSlides[total - 1].cloneNode(true);
+  if (total <= 1) return;
 
-    [firstClone, lastClone].forEach((clone) => {
-      clone.classList.remove('is-active');
-      clone.setAttribute('aria-hidden', 'true');
-      clone.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
-    });
+  heroSlider.dataset.sliderInit = 'true';
 
-    track.insertBefore(lastClone, originalSlides[0]);
-    track.appendChild(firstClone);
-    track.dataset.loopReady = 'true';
+  // 앞뒤에 복제 슬라이드 추가: [마지막 복제, 1, 2, 3, 첫번째 복제]
+  const firstClone = originalSlides[0].cloneNode(true);
+  const lastClone = originalSlides[total - 1].cloneNode(true);
 
-    let position = 1; // 1 = 실제 1번 배너
-    const intervalTime = 4000;
-    let timer = null;
-    let snapTimer = null;
+  [firstClone, lastClone].forEach((clone) => {
+    clone.classList.remove('is-active');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
+  });
 
-    let isDragging = false;
-    let dragMoved = false;
-    let startX = 0;
-    let deltaX = 0;
+  track.insertBefore(lastClone, originalSlides[0]);
+  track.appendChild(firstClone);
 
-    function setTransform(offsetPx, animate) {
-      const value = offsetPx
-        ? `translateX(calc(-${position * 100}% + ${offsetPx}px))`
-        : `translateX(-${position * 100}%)`;
+  const slideTransition = 'transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)';
+  let position = 1; // 1 = 실제 1번 배너
+  const intervalTime = 4000;
+  let timer = null;
+  let snapTimer = null;
 
-      if (!animate) {
-        track.style.transition = 'none';
-        track.style.transform = value;
-        void track.offsetWidth;
-      } else {
-        void track.offsetWidth;
-        track.style.transition = '';
-        track.style.transform = value;
-      }
-    }
+  let isDragging = false;
+  let dragMoved = false;
+  let startX = 0;
+  let deltaX = 0;
 
-    function updateDots() {
-      const realIndex = (position - 1 + total) % total;
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === realIndex);
-      });
-    }
+  function setTransform(offsetPx, animate) {
+    const value = offsetPx
+      ? `translateX(calc(-${position * 100}% + ${offsetPx}px))`
+      : `translateX(-${position * 100}%)`;
 
-    function clearSnapTimer() {
-      if (snapTimer) {
-        clearTimeout(snapTimer);
-        snapTimer = null;
-      }
-    }
-
-    // 복제 슬라이드에 도달한 뒤 실제 위치로 티 나지 않게 점프
-    function normalizeIfClone() {
-      clearSnapTimer();
-      if (position === 0) {
-        position = total;
-        setTransform(0, false);
-      } else if (position === total + 1) {
-        position = 1;
-        setTransform(0, false);
-      }
-    }
-
-    function goToPosition(nextPos) {
-      if (nextPos < 0) nextPos = 0;
-      if (nextPos > total + 1) nextPos = total + 1;
-      position = nextPos;
-      updateDots();
-      setTransform(0, true);
-
-      clearSnapTimer();
-      if (position === 0 || position === total + 1) {
-        // CSS transition(0.6s) 누락 대비 안전 타이머
-        snapTimer = setTimeout(normalizeIfClone, 650);
-      }
-    }
-
-    track.addEventListener('transitionend', (e) => {
-      if (e.target !== track || e.propertyName !== 'transform') return;
-      normalizeIfClone();
-    });
-
-    function startAuto() {
-      stopAuto();
-      timer = setInterval(() => {
-        normalizeIfClone();
-        goToPosition(position + 1);
-      }, intervalTime);
-    }
-
-    function stopAuto() {
-      if (timer) {
-        clearInterval(timer);
-        timer = null;
-      }
-    }
-
-    // 하단 점 클릭 (3번 -> 1번, 1번 -> 3번도 최단 무한 방향으로 이동)
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => {
-        normalizeIfClone();
-        const currentReal = (position - 1 + total) % total;
-        if (currentReal === total - 1 && i === 0) {
-          goToPosition(total + 1);
-        } else if (currentReal === 0 && i === total - 1) {
-          goToPosition(0);
-        } else {
-          goToPosition(i + 1);
-        }
-        startAuto();
-      });
-    });
-
-    // 마우스 드래그 & 모바일 터치 스와이프
-    heroSlider.addEventListener('dragstart', (e) => {
-      e.preventDefault();
-    });
-
-    heroSlider.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.hero-dots')) return;
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-
-      normalizeIfClone();
-      isDragging = true;
-      dragMoved = false;
-      startX = e.clientX;
-      deltaX = 0;
-      stopAuto();
-      heroSlider.classList.add('is-dragging');
+    if (!animate) {
       track.style.transition = 'none';
-    });
+      track.style.transform = value;
+      void track.offsetWidth;
+    } else {
+      void track.offsetWidth;
+      track.style.transition = slideTransition;
+      track.style.transform = value;
+    }
+  }
 
-    window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const maxDrag = heroSlider.clientWidth || 1000;
-      deltaX = Math.max(-maxDrag, Math.min(maxDrag, e.clientX - startX));
-      if (Math.abs(deltaX) > 6) {
-        dragMoved = true;
-        track.style.transform = `translateX(calc(-${position * 100}% + ${deltaX}px))`;
+  function updateDots() {
+    const realIndex = (position - 1 + total) % total;
+    dots.forEach((dot, i) => {
+      const active = i === realIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+  }
+
+  function clearSnapTimer() {
+    if (snapTimer) {
+      clearTimeout(snapTimer);
+      snapTimer = null;
+    }
+  }
+
+  function normalizeIfClone() {
+    clearSnapTimer();
+    if (position === 0) {
+      position = total;
+      setTransform(0, false);
+    } else if (position === total + 1) {
+      position = 1;
+      setTransform(0, false);
+    }
+  }
+
+  function goToPosition(nextPos) {
+    if (nextPos < 0) nextPos = 0;
+    if (nextPos > total + 1) nextPos = total + 1;
+    position = nextPos;
+    updateDots();
+    setTransform(0, true);
+
+    clearSnapTimer();
+    if (position === 0 || position === total + 1) {
+      snapTimer = setTimeout(normalizeIfClone, 650);
+    }
+  }
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track || e.propertyName !== 'transform') return;
+    normalizeIfClone();
+  });
+
+  function startAuto() {
+    stopAuto();
+    timer = setInterval(() => {
+      normalizeIfClone();
+      goToPosition(position + 1);
+    }, intervalTime);
+  }
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  // 하단 점 클릭 시 해당 배너로 즉시 이동
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      normalizeIfClone();
+      const currentReal = (position - 1 + total) % total;
+      if (currentReal === i) {
+        startAuto();
+        return;
       }
-    });
-
-    function endDrag() {
-      if (!isDragging) return;
-      isDragging = false;
-      heroSlider.classList.remove('is-dragging');
-
-      const threshold = Math.min(80, heroSlider.clientWidth * 0.15);
-      if (deltaX < -threshold) {
-        goToPosition(position + 1);
-      } else if (deltaX > threshold) {
-        goToPosition(position - 1);
-      } else if (dragMoved) {
-        goToPosition(position);
+      if (currentReal === total - 1 && i === 0) {
+        goToPosition(total + 1);
+      } else if (currentReal === 0 && i === total - 1) {
+        goToPosition(0);
       } else {
-        track.style.transition = '';
+        goToPosition(i + 1);
       }
-
-      deltaX = 0;
       startAuto();
-      setTimeout(() => {
-        dragMoved = false;
-      }, 0);
+    });
+  });
+
+  // 마우스 드래그 & 모바일 터치 스와이프
+  heroSlider.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+  });
+
+  heroSlider.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.hero-dots')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    normalizeIfClone();
+    isDragging = true;
+    dragMoved = false;
+    startX = e.clientX;
+    deltaX = 0;
+    stopAuto();
+    heroSlider.classList.add('is-dragging');
+    track.style.transition = 'none';
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const maxDrag = heroSlider.clientWidth || 1000;
+    deltaX = Math.max(-maxDrag, Math.min(maxDrag, e.clientX - startX));
+    if (Math.abs(deltaX) > 6) {
+      dragMoved = true;
+      track.style.transform = `translateX(calc(-${position * 100}% + ${deltaX}px))`;
+    }
+  });
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+    heroSlider.classList.remove('is-dragging');
+
+    const threshold = Math.min(80, heroSlider.clientWidth * 0.15);
+    if (deltaX < -threshold) {
+      goToPosition(position + 1);
+    } else if (deltaX > threshold) {
+      goToPosition(position - 1);
+    } else if (dragMoved) {
+      goToPosition(position);
+    } else {
+      track.style.transition = slideTransition;
     }
 
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
-
-    // 드래그 직후 "바로가기" 링크 오작동 방지
-    heroSlider.addEventListener(
-      'click',
-      (e) => {
-        if (dragMoved) {
-          e.preventDefault();
-          e.stopPropagation();
-          dragMoved = false;
-        }
-      },
-      true
-    );
-
-    // 브라우저 탭 전환 시 타이머/위치 꼬임 방지
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        stopAuto();
-        normalizeIfClone();
-      } else {
-        startAuto();
-      }
-    });
-
-    // 초기 위치(실제 1번 배너) 고정 후 자동 재생 시작
-    setTransform(0, false);
-    updateDots();
+    deltaX = 0;
     startAuto();
+    setTimeout(() => {
+      dragMoved = false;
+    }, 0);
   }
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // 드래그 직후 링크 오작동 방지 (하단 점 클릭은 제외)
+  heroSlider.addEventListener(
+    'click',
+    (e) => {
+      if (e.target.closest('.hero-dots')) return;
+      if (dragMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragMoved = false;
+      }
+    },
+    true
+  );
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAuto();
+      normalizeIfClone();
+    } else {
+      startAuto();
+    }
+  });
+
+  // 초기 위치(실제 1번 배너) 고정 후 자동 재생 시작
+  setTransform(0, false);
+  updateDots();
+  startAuto();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHeroSlider);
+} else {
+  initHeroSlider();
 }
 
 // 6. Swiper 초기화 (로드된 경우에만 동작)

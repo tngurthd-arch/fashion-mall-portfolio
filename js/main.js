@@ -222,7 +222,7 @@ if (cartOpenBtn) cartOpenBtn.addEventListener('click', () => toggleCart(true));
 if (cartCloseBtn) cartCloseBtn.addEventListener('click', () => toggleCart(false));
 if (cartBackdrop) cartBackdrop.addEventListener('click', () => toggleCart(false));
 
-// 5. 히어로 메인 배너 자동 스와이프 + 하단 점 인디케이터
+// 히어로 배너 자동 + 마우스 드래그/터치 스와이프
 const heroSlider = document.getElementById('heroSlider');
 if (heroSlider) {
   const track = heroSlider.querySelector('.hero-track');
@@ -234,9 +234,15 @@ if (heroSlider) {
   const intervalTime = 4000;
   let timer = null;
 
+  let isDragging = false;
+  let dragMoved = false;
+  let startX = 0;
+  let deltaX = 0;
+
   function goToSlide(index) {
     if (!track || total === 0) return;
     current = (index + total) % total;
+    track.style.transition = '';
     track.style.transform = `translateX(-${current * 100}%)`;
     dots.forEach((dot, i) => {
       dot.classList.toggle('is-active', i === current);
@@ -264,23 +270,71 @@ if (heroSlider) {
     });
   });
 
-  let startX = 0;
-  heroSlider.addEventListener(
-    'touchstart',
-    (e) => {
-      startX = e.touches[0].clientX;
-      stopAuto();
-    },
-    { passive: true }
-  );
-
-  heroSlider.addEventListener('touchend', (e) => {
-    const diff = startX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) {
-      goToSlide(diff > 0 ? current + 1 : current - 1);
-    }
-    startAuto();
+  // 기본 이미지/링크 끌기 방지
+  heroSlider.addEventListener('dragstart', (e) => {
+    e.preventDefault();
   });
+
+  heroSlider.addEventListener('pointerdown', (e) => {
+    if (total <= 1) return;
+    if (e.target.closest('.hero-dots')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    isDragging = true;
+    dragMoved = false;
+    startX = e.clientX;
+    deltaX = 0;
+    stopAuto();
+    heroSlider.classList.add('is-dragging');
+    track.style.transition = 'none';
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging || !track) return;
+    deltaX = e.clientX - startX;
+    if (Math.abs(deltaX) > 6) {
+      dragMoved = true;
+      track.style.transform = `translateX(calc(-${current * 100}% + ${deltaX}px))`;
+    }
+  });
+
+  function endDrag() {
+    if (!isDragging || !track) return;
+    isDragging = false;
+    heroSlider.classList.remove('is-dragging');
+    track.style.transition = '';
+
+    const threshold = Math.min(80, heroSlider.clientWidth * 0.15);
+    if (deltaX < -threshold) {
+      goToSlide(current + 1);
+    } else if (deltaX > threshold) {
+      goToSlide(current - 1);
+    } else {
+      goToSlide(current);
+    }
+
+    deltaX = 0;
+    startAuto();
+    setTimeout(() => {
+      dragMoved = false;
+    }, 0);
+  }
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // 드래그 후 손을 뗄 때 "바로가기" 링크가 잘못 눌리는 것 방지
+  heroSlider.addEventListener(
+    'click',
+    (e) => {
+      if (dragMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragMoved = false;
+      }
+    },
+    true
+  );
 
   goToSlide(0);
   startAuto();

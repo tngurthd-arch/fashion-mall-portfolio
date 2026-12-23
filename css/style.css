@@ -459,7 +459,7 @@ button {
   margin-bottom: 20px;
 }
 
-/* Journal (New & Trending과 동일한 컨테이너/패딩/간격 기준) */
+/* Journal */
 #journal .section-inner,
 .journal-section .section-inner {
   max-width: var(--container-max);
@@ -732,9 +732,7 @@ button {
   .container,
   .section-inner,
   .hero-content,
-  .lookbook-hero-text,
-  #journal .section-inner,
-  .journal-section .section-inner {
+  .lookbook-hero-text {
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -757,5 +755,22 @@ button {
   .banner-overlay {
     left: 24px;
     bottom: 24px;
+  }
+}
+
+#journal .section-inner,
+.journal-section .section-inner {
+  max-width: var(--container-max) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+
+@media (max-width: 640px) {
+  #journal .section-inner,
+  .journal-section .section-inner {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
   }
 }

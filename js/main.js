@@ -155,7 +155,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeMegaMenuNow();
 });
 
-// 3. 컬러칩 / 스와치 전환 (이미지 & 컬러명 동기화)
+// 3. 컬러칩 / 스와치 전환 + 섬네일 마우스 오버 시 다른 이미지로 전환
 document.querySelectorAll('.color-dots').forEach((group) => {
   group.addEventListener('click', (e) => {
     const dot = e.target.closest('.dot');
@@ -166,7 +166,85 @@ document.querySelectorAll('.color-dots').forEach((group) => {
 });
 
 document.querySelectorAll('.product-card').forEach((card) => {
+  const mediaEl = card.querySelector('.product-media, .product-thumb');
   const imgEl = card.querySelector('.product-media img, .product-thumb img');
   const labelEl = card.querySelector('.color-label');
   const swatches = card.querySelectorAll('.swatch');
-  const defaultSrc = imgEl ? imgEl.getAttribute('
+  const defaultSrc = imgEl ? imgEl.getAttribute('src') : '';
+  const defaultColor = card.dataset.defaultColor || (labelEl ? labelEl.textContent.trim() : '');
+
+  // 호버 이미지: data-hover-img가 있으면 우선 사용, 없으면 두 번째 스와치 이미지 자동 사용
+  const fallbackHoverImg = swatches.length > 1 ? swatches[1].dataset.img : '';
+  const hoverSrc = card.dataset.hoverImg || fallbackHoverImg;
+
+  if (mediaEl && imgEl && hoverSrc) {
+    mediaEl.addEventListener('mouseenter', () => {
+      imgEl.src = hoverSrc;
+    });
+  }
+
+  swatches.forEach((btn) => {
+    const applySwatch = () => {
+      swatches.forEach((s) => s.classList.remove('active', 'is-active'));
+      btn.classList.add('active', 'is-active');
+      if (btn.dataset.img && imgEl) imgEl.src = btn.dataset.img;
+      if (btn.dataset.color && labelEl) labelEl.textContent = btn.dataset.color;
+    };
+
+    btn.addEventListener('mouseenter', applySwatch);
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      applySwatch();
+    });
+  });
+
+  card.addEventListener('mouseleave', () => {
+    if (imgEl && defaultSrc) imgEl.src = defaultSrc;
+    if (labelEl && defaultColor) labelEl.textContent = defaultColor;
+  });
+});
+
+// 4. 장바구니 드로어
+const cartDrawer = document.getElementById('cartDrawer');
+const cartBackdrop = document.getElementById('cartBackdrop');
+const cartOpenBtn = document.getElementById('cartOpenBtn');
+const cartCloseBtn = document.getElementById('cartCloseBtn');
+
+function toggleCart(open) {
+  if (!cartDrawer || !cartBackdrop) return;
+  cartDrawer.classList.toggle('open', open);
+  cartDrawer.classList.toggle('is-open', open);
+  cartBackdrop.classList.toggle('open', open);
+  cartBackdrop.classList.toggle('is-open', open);
+  cartDrawer.setAttribute('aria-hidden', String(!open));
+}
+
+if (cartOpenBtn) cartOpenBtn.addEventListener('click', () => toggleCart(true));
+if (cartCloseBtn) cartCloseBtn.addEventListener('click', () => toggleCart(false));
+if (cartBackdrop) cartBackdrop.addEventListener('click', () => toggleCart(false));
+
+// 5. Swiper 초기화 (로드된 경우에만 동작)
+if (typeof Swiper !== 'undefined') {
+  if (document.querySelector('.hero-swiper')) {
+    new Swiper('.hero-swiper', {
+      loop: true,
+      speed: 700,
+      autoplay: { delay: 5000, disableOnInteraction: false },
+      pagination: { el: '.hero-pagination', clickable: true },
+      navigation: { nextEl: '.hero-next', prevEl: '.hero-prev' },
+    });
+  }
+
+  if (document.querySelector('.product-swiper')) {
+    new Swiper('.product-swiper', {
+      slidesPerView: 4,
+      spaceBetween: 20,
+      navigation: { nextEl: '.prod-next', prevEl: '.prod-prev' },
+      breakpoints: {
+        0: { slidesPerView: 1.4, spaceBetween: 12 },
+        640: { slidesPerView: 2.2, spaceBetween: 16 },
+        1024: { slidesPerView: 4, spaceBetween: 20 },
+      },
+    });
+  }
+}

@@ -323,16 +323,17 @@ button {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ffffff;
+  box-sizing: border-box;
+  background-color: #ffffff;
   border: 2px solid #ffffff;
   padding: 0;
-  cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s ease;
+  transition: none;
 }
 
 .hero-dot.is-active {
-  background: transparent;
-  transform: scale(1.15);
+  background-color: transparent !important;
+  border: 2px solid #ffffff !important;
+  transform: scale(1.2);
 }
 
 /* Product Grid (4-col + Overlay) */

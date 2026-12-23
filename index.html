@@ -11,20 +11,28 @@
 <body>
 
   <!-- 1. Header (투명 -> 스크롤 시 솔리드) -->
-  <header class="site-header" id="siteHeader">
+<header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="#" class="logo" aria-label="Home">
-        <span class="logo-mark">✻</span>
-        <span class="logo-text">snow peak</span>
+        <img src="./assets/images/logo.svg" alt="Goldwin" class="logo-img" />
       </a>
 
-      <nav class="gnb">
-        <a href="#fw26">MEN</a>
-        <a href="#fw26">WOMEN</a>
-        <a href="#journal">Journal</a>
-        <a href="#lookbook">About</a>
-        <a href="#split-banner">Event</a>
-        <a href="#journal">Editorial</a>
+      <nav class="gnb" aria-label="메인 카테고리">
+        <div class="nav-item" data-menu="men">
+          <a href="#fw26" class="nav-link">MEN</a>
+        </div>
+        <div class="nav-item" data-menu="women">
+          <a href="#fw26" class="nav-link">WOMEN</a>
+        </div>
+        <div class="nav-item" data-menu="journal">
+          <a href="#journal" class="nav-link">Journal</a>
+        </div>
+        <div class="nav-item" data-menu="about">
+          <a href="#lookbook" class="nav-link">About</a>
+        </div>
+        <div class="nav-item" data-menu="goldwin0">
+          <a href="#split-banner" class="nav-link">Goldwin 0</a>
+        </div>
       </nav>
 
       <div class="header-utils">
@@ -38,6 +46,11 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
         </button>
       </div>
+    </div>
+
+    <!-- 3번째 상태: 카테고리 호버 시 펼쳐지는 메가메뉴 -->
+    <div class="mega-menu" id="megaMenu" aria-hidden="true">
+      <div class="mega-menu-inner" id="megaMenuInner"></div>
     </div>
   </header>
 

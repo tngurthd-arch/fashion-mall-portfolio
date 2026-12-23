@@ -205,7 +205,7 @@ document.querySelectorAll('.product-card').forEach((card) => {
 
 // 4. 장바구니 드로어
 const cartDrawer = document.getElementById('cartDrawer');
-const cartBackdrop = document.getElementById('cartBackdrop');
+const cartBackdrop = document.getElementById('cartBackdrop') || document.getElementById('drawerBackdrop');
 const cartOpenBtn = document.getElementById('cartOpenBtn');
 const cartCloseBtn = document.getElementById('cartCloseBtn');
 
@@ -263,9 +263,6 @@ if (heroSlider) {
       startAuto();
     });
   });
-
-  heroSlider.addEventListener('mouseenter', stopAuto);
-  heroSlider.addEventListener('mouseleave', startAuto);
 
   let startX = 0;
   heroSlider.addEventListener(

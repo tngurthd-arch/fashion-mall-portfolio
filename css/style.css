@@ -56,7 +56,8 @@ button {
 }
 
 .section,
-.collection-section {
+.collection-section,
+.journal-section {
   padding: 84px 0;
   background: var(--bg);
 }
@@ -414,7 +415,7 @@ button {
   color: var(--text-sub);
 }
 
-/* Split Campaign Banner (풀블리드 2열, 세로 줄인 버전) */
+/* Split Campaign Banner (풀블리드 2열) */
 .split-banner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -428,7 +429,7 @@ button {
 .split-card {
   position: relative;
   aspect-ratio: auto;
-  height: 1200px;
+  height: 580px;
   min-height: 0;
   overflow: hidden;
 }
@@ -458,22 +459,30 @@ button {
   margin-bottom: 20px;
 }
 
-/* Journal */
+/* Journal (New & Trending과 동일한 컨테이너/패딩/간격 기준) */
+#journal .section-inner,
+.journal-section .section-inner,
+.journal-grid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
 .journal-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
 }
 
 .journal-side {
   display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 16px;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
 }
 
 .journal-item {
   position: relative;
   display: block;
+  min-width: 0;
   overflow: hidden;
   background: #f4f4f4;
 }
@@ -491,9 +500,9 @@ button {
 
 .journal-caption {
   position: absolute;
-  left: 20px;
-  bottom: 18px;
-  font-size: 14px;
+  left: 24px;
+  bottom: 20px;
+  font-size: 15px;
   font-weight: 500;
   color: #111111;
 }
@@ -716,7 +725,8 @@ button {
 
 @media (max-width: 640px) {
   .section,
-  .collection-section {
+  .collection-section,
+  .journal-section {
     padding: 64px 0;
   }
   .container,
@@ -727,7 +737,9 @@ button {
     padding-right: 16px;
   }
   .product-grid,
-  .product-grid-4 {
+  .product-grid-4,
+  .journal-grid,
+  .journal-side {
     gap: 8px;
   }
   .split-banner {

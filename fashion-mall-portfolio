@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snow Peak — Outside Stories</title>
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- 1. Header (투명 -> 스크롤 시 솔리드) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Home">
+        <span class="logo-mark">✻</span>
+        <span class="logo-text">snow peak</span>
+      </a>
+
+      <nav class="gnb">
+        <a href="#fw26">MEN</a>
+        <a href="#fw26">WOMEN</a>
+        <a href="#journal">Journal</a>
+        <a href="#lookbook">About</a>
+        <a href="#split-banner">Event</a>
+        <a href="#journal">Editorial</a>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" class="icon-btn" aria-label="검색">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="마이페이지">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="cartOpenBtn" aria-label="장바구니">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="hero">
+      <img src="./assets/images/hero.jpg" alt="Snow Peak Outside Stories" class="hero-bg" />
+      <div class="hero-dim"></div>
+      <div class="hero-content container">
+        <h1>Snow Peak Outside Stories</h1>
+        <p>서로 다른 시선으로 기록한 아웃도어 이야기</p>
+        <a href="#fw26" class="btn-pill">바로가기</a>
+      </div>
+    </section>
+
+    <!-- 3. Fall Winter 26 (4단 상품 그리드) -->
+    <section class="section container" id="fw26">
+      <h2 class="section-title">Fall Winter 26</h2>
+      <div class="product-grid" id="fw26Grid">
+        <!-- JS에서 데이터 렌더링 또는 직접 마크업 -->
+      </div>
+    </section>
+
+    <!-- 4. Split Campaign Banner (2단 풀와이드) -->
+    <section class="split-banner" id="split-banner">
+      <article class="split-card">
+        <img src="./assets/images/split-left.jpg" alt="XT-WHISPER GTX" />
+        <div class="banner-overlay">
+          <h3>XT-WHISPER GTX</h3>
+          <p>날씨는 핑계가 안돼</p>
+          <a href="#" class="btn-pill">바로가기</a>
+        </div>
+      </article>
+      <article class="split-card">
+        <img src="./assets/images/split-right.jpg" alt="XT-WHISPER GTX" />
+        <div class="banner-overlay">
+          <h3>XT-WHISPER GTX</h3>
+          <p>날씨는 핑계가 안돼</p>
+          <a href="#" class="btn-pill">바로가기</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. New & Trending (4단 상품 그리드) -->
+    <section class="section container" id="newTrending">
+      <h2 class="section-title">New &amp; Trending</h2>
+      <div class="product-grid" id="trendingGrid"></div>
+    </section>
+
+    <!-- 6. Journal (좌 1큰 + 우 2작 비대칭) -->
+    <section class="section container" id="journal">
+      <h2 class="section-title">Journal</h2>
+      <div class="journal-grid">
+        <a href="#" class="journal-item journal-large">
+          <img src="./assets/images/journal-1.jpg" alt="테크놀로지로서의 옷" />
+          <span class="journal-caption">테크놀로지로서의 옷</span>
+        </a>
+        <div class="journal-side">
+          <a href="#" class="journal-item">
+            <img src="./assets/images/journal-2.jpg" alt="테크놀로지로서의 옷" />
+            <span class="journal-caption light">테크놀로지로서의 옷</span>
+          </a>
+          <a href="#" class="journal-item">
+            <img src="./assets/images/journal-3.jpg" alt="테크놀로지로서의 옷" />
+            <span class="journal-caption light">테크놀로지로서의 옷</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Look book (상단 와이드 1 + 하단 3단) -->
+    <section class="section-lookbook" id="lookbook">
+      <div class="container">
+        <h2 class="section-title">Look book</h2>
+      </div>
+      <div class="lookbook-hero">
+        <img src="./assets/images/lookbook-main.jpg" alt="XT-WHISPER GTX Look book" />
+        <div class="lookbook-hero-text container">
+          <h3>XT-WHISPER GTX</h3>
+          <p>날씨는 핑계가 안돼</p>
+          <a href="#" class="btn-pill">바로가기</a>
+        </div>
+      </div>
+      <div class="lookbook-sub-grid">
+        <div class="lookbook-sub-item"><img src="./assets/images/lookbook-sub-1.jpg" alt="Look book 1" /></div>
+        <div class="lookbook-sub-item"><img src="./assets/images/lookbook-sub-2.jpg" alt="Look book 2" /></div>
+        <div class="lookbook-sub-item"><img src="./assets/images/lookbook-sub-3.jpg" alt="Look book 3" /></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Goldwin</span>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Order Status</a></li>
+              <li><a href="#">Shipping &amp; Returns</a></li>
+              <li><a href="#">Start a Return</a></li>
+              <li><a href="#">Repair Service</a></li>
+              <li><a href="#">Stores</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <ul>
+              <li><a href="#">Instagram / Seoul</a></li>
+              <li><a href="#">Instagram / Global</a></li>
+              <li><a href="#">YouTube</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p>(주)골드윈코리아</p>
+        <p>대표이사: KIMURA NAOKI (키무라나오키)</p>
+        <p>사업자등록번호: 823-88-03164 | 통신판매업신고번호: 제 2025-서울중구-1061호</p>
+        <p>주소: 서울특별시 중구 중림로 50-1, SKY 1004빌딩 11층 1101호</p>
+        <p>대표번호: 02-362-9442 | 이메일: <a href="mailto:contact@goldwinkorea.co.kr">contact@goldwinkorea.co.kr</a></p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#">Company</a>
+        <a href="#">All Policies</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Accessibility Policy</a>
+        <a href="#"><strong>개인정보처리방침</strong></a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Privacy Requests</a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© Goldwin Inc.</p>
+        <p>Country : <a href="#">Korea</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 더미 장바구니 드로어 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Shopping Bag</h3>
+      <button type="button" id="cartCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-empty">장바구니에 담긴 상품이 없습니다.</p>
+    </div>
+  </aside>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

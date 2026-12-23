@@ -429,7 +429,7 @@ button {
 .split-card {
   position: relative;
   aspect-ratio: auto;
-  height: 580px;
+  height: 1100px;
   min-height: 0;
   overflow: hidden;
 }

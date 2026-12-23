@@ -284,8 +284,9 @@ button {
 .product-media {
   position: relative;
   aspect-ratio: 2 / 3;
-  background: #e9ecef;
+  background: #efefef;
   overflow: hidden;
+  isolation: isolate; /* 뒷판 배경이 바깥으로 번지지 않게 고정 */
 }
 
 .product-thumb img,
@@ -294,6 +295,7 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  mix-blend-mode: multiply; /* 투명 배경만 #efefef로 보이고 불투명 사진 색감은 유지 */
   transition: transform 0.35s ease, opacity 0.25s ease;
 }
 

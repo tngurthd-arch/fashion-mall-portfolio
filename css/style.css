@@ -594,8 +594,7 @@ button {
 .lookbook-hero {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 820px;
+  height: 1000px; /* 원하는 세로 높이로 숫자 조절 (예: 950px ~ 1200px) */
   overflow: hidden;
   margin-bottom: 12px;
 }
@@ -604,6 +603,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .lookbook-hero-text {

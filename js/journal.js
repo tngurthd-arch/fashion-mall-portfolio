@@ -7,7 +7,7 @@ const JOURNAL_ITEMS = [
     year: '2026',
     title: 'Snow Peak CRS Pop-Up',
     img: './assets/images/journal-1.jpg',
-    href: './category.html?cat=all&sub=fw26',
+    href: './campaign.html',
   },
   {
     id: 'popup-arumjigi',
@@ -17,7 +17,7 @@ const JOURNAL_ITEMS = [
     year: '2026',
     title: 'Snow Peak Arumjigi Pop-Up',
     img: './assets/images/journal-2.jpg',
-    href: './category.html?cat=all&sub=windstopper',
+    href: './campaign.html',
   },
   {
     id: 'story-winter-tech',
@@ -27,7 +27,7 @@ const JOURNAL_ITEMS = [
     year: '2026',
     title: '보온성과 기능으로 완성한 테크니컬 겨울 아웃도어',
     img: './assets/images/journal-3.jpg',
-    href: './category.html?cat=all&sub=trending',
+    href: './campaign.html',
   },
   {
     id: 'lookbook-26fw',
@@ -37,7 +37,7 @@ const JOURNAL_ITEMS = [
     year: '2026',
     title: 'Choi Tae-jun 26FW Collection',
     img: './assets/images/lookbook-main.jpg',
-    href: './category.html?cat=all&sub=fw26',
+    href: './campaign.html',
   },
   {
     id: 'campaign-whisper',
@@ -47,7 +47,7 @@ const JOURNAL_ITEMS = [
     year: '2026',
     title: 'XT-WHISPER GTX Campaign',
     img: './assets/images/split-left.jpg',
-    href: './category.html?cat=gear',
+    href: './campaign.html',
   },
   {
     id: 'lookbook-archive',
@@ -57,7 +57,7 @@ const JOURNAL_ITEMS = [
     year: '2025',
     title: '25FW Field Lookbook',
     img: './assets/images/lookbook-sub-1.jpg',
-    href: './category.html?cat=men',
+    href: './campaign.html',
   },
 ];
 

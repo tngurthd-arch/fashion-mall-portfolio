@@ -9,181 +9,174 @@
   <link rel="stylesheet" href="./css/style.css" />
   <style>
     .journal-page-main {
-      padding-top: 112px;
-      padding-bottom: 96px;
+      padding-top: 128px;
+      padding-bottom: 140px;
+      background: #ffffff;
     }
 
-    .journal-top-bar {
+    .journal-header-row {
+      max-width: 1680px;
+      margin: 0 auto 56px;
+      padding: 0 48px;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      gap: 24px;
     }
 
-    .journal-breadcrumb {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 8px;
-      display: flex;
-      gap: 8px;
+    .journal-page-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #111111;
     }
 
-    .journal-controls {
+    .journal-filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 32px;
+      gap: 24px;
     }
 
     .journal-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 24px;
+      gap: 18px;
     }
 
     .journal-tab {
-      position: relative;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-sub);
-      padding-bottom: 6px;
+      font-size: 12px;
+      color: #777777;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
     }
 
     .journal-tab.is-active {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .journal-tab.is-active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1.5px;
-      background: var(--text);
-    }
-
-    .journal-tools {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      color: #111111;
+      border-bottom-color: #111111;
     }
 
     .journal-search,
     .journal-select {
       font: inherit;
-      font-size: 13px;
-      color: var(--text);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 8px 12px;
+      font-size: 11px;
+      color: #111111;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid #d4d4d4;
+      padding: 4px 2px;
+      outline: none;
     }
 
     .journal-search {
-      width: 220px;
+      width: 148px;
     }
 
-    .journal-lead-grid {
+    .journal-search:focus,
+    .journal-select:focus {
+      border-bottom-color: #111111;
+    }
+
+    /* 2열 에디토리얼 아카이브 (시안 비율) */
+    .journal-sheet-grid {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 0 48px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--gutter);
-      margin-bottom: 48px;
+      column-gap: 72px;
+      row-gap: 96px;
     }
 
-    .journal-archive-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--gutter);
-    }
-
-    .editorial-card {
-      display: flex;
-      flex-direction: column;
+    .sheet-card {
+      display: block;
       min-width: 0;
     }
 
-    .editorial-media {
+    .sheet-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: #111111;
+    }
+
+    .sheet-category {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .sheet-date {
+      color: #111111;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .sheet-frame {
       position: relative;
-      aspect-ratio: 4 / 5;
-      background: #eceeef;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f5f5f5;
       overflow: hidden;
     }
 
-    .journal-lead-grid .editorial-media {
-      aspect-ratio: 4 / 3;
-    }
-
-    .editorial-media img {
+    .sheet-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
-      transition: transform 0.35s ease;
+      transition: transform 0.45s ease;
     }
 
-    .editorial-card:hover .editorial-media img {
-      transform: scale(1.03);
-    }
-
-    .editorial-meta {
-      padding-top: 12px;
-    }
-
-    .editorial-tag-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-    }
-
-    .editorial-tag-row .is-featured {
-      color: var(--accent-red);
-    }
-
-    .editorial-title {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .editorial-summary {
-      font-size: 13px;
-      color: var(--text-sub);
+    .sheet-card:hover .sheet-frame img {
+      transform: scale(1.02);
     }
 
     .journal-empty {
-      padding: 96px 0;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 120px 48px;
       text-align: center;
-      font-size: 14px;
-      color: var(--text-sub);
+      font-size: 12px;
+      color: #666666;
     }
 
     @media (max-width: 1024px) {
-      .journal-lead-grid,
-      .journal-archive-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .journal-header-row,
+      .journal-sheet-grid {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+      .journal-sheet-grid {
+        column-gap: 32px;
+        row-gap: 64px;
       }
     }
 
-    @media (max-width: 640px) {
-      .journal-lead-grid,
-      .journal-archive-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 768px) {
+      .journal-page-main {
+        padding-top: 104px;
+        padding-bottom: 96px;
       }
-      .journal-search {
-        width: 100%;
+      .journal-header-row,
+      .journal-sheet-grid {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .journal-sheet-grid {
+        grid-template-columns: 1fr;
+        row-gap: 52px;
+      }
+      .sheet-meta {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .sheet-date {
+        text-align: left;
       }
     }
   </style>
@@ -233,46 +226,31 @@
     </div>
   </header>
 
-  <!-- 2. Journal Main -->
+  <!-- 2. Journal Archive -->
   <main class="journal-page-main">
-    <div class="section-inner">
-      <div class="journal-top-bar">
-        <div>
-          <div class="journal-breadcrumb">
-            <a href="./index.html">Home</a>
-            <span>/</span>
-            <span id="journalBreadcrumb">Journal</span>
-          </div>
-          <h1 class="section-title" style="margin-bottom:0;">Journal</h1>
-        </div>
-        <span id="journalCount" style="font-size:13px; color:var(--text-sub);">0 stories</span>
-      </div>
+    <div class="journal-header-row">
+      <h1 class="journal-page-title">Journal</h1>
 
-      <div class="journal-controls">
-        <nav class="journal-tabs" id="journalTabs" aria-label="저널 카테고리">
+      <div class="journal-filter-bar">
+        <nav class="journal-tabs" id="journalTabs" aria-label="저널 분류">
           <button type="button" class="journal-tab is-active" data-type="all">All</button>
+          <button type="button" class="journal-tab" data-type="pop-up">Pop-Up</button>
           <button type="button" class="journal-tab" data-type="story">Story</button>
-          <button type="button" class="journal-tab" data-type="lookbook">Lookbook</button>
           <button type="button" class="journal-tab" data-type="campaign">Campaign</button>
-          <button type="button" class="journal-tab" data-type="projects">Projects</button>
+          <button type="button" class="journal-tab" data-type="lookbook">Lookbook</button>
         </nav>
 
-        <div class="journal-tools">
-          <input type="search" id="journalSearch" class="journal-search" placeholder="시즌, 키워드 검색" aria-label="저널 검색" />
-          <select id="journalSeason" class="journal-select" aria-label="시즌 필터">
-            <option value="all">전체 시즌</option>
-            <option value="2027 S/S">2027 S/S</option>
-            <option value="2026 A/W">2026 A/W</option>
-            <option value="2026 S/S">2026 S/S</option>
-            <option value="2025 A/W">2025 A/W</option>
-          </select>
-        </div>
+        <input type="search" id="journalSearch" class="journal-search" placeholder="Search" aria-label="저널 검색" />
+        <select id="journalYear" class="journal-select" aria-label="연도 필터">
+          <option value="all">All Years</option>
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+        </select>
       </div>
-
-      <div class="journal-lead-grid" id="journalLeadGrid"></div>
-      <div class="journal-archive-grid" id="journalArchiveGrid"></div>
-      <div class="journal-empty" id="journalEmpty" hidden>일치하는 저널 또는 아카이브가 없습니다.</div>
     </div>
+
+    <div class="journal-sheet-grid" id="journalGrid"></div>
+    <div class="journal-empty" id="journalEmpty" hidden>No archive entries found.</div>
   </main>
 
   <!-- 3. Footer -->

@@ -64,19 +64,25 @@
   });
 
   // 컬러 선택
-  colorGrid?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.roa-color-chip');
-    if (!btn) return;
-    colorGrid.querySelectorAll('.roa-color-chip').forEach((c) => c.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    selectedColor = btn.dataset.color || 'Taupe';
-    if (selectedColorEl) selectedColorEl.textContent = selectedColor;
-    if (btn.dataset.img) {
-      currentImg = btn.dataset.img;
-      const firstImg = galleryGrid?.querySelector('img');
-      if (firstImg) firstImg.src = currentImg;
+colorGrid?.addEventListener('click', (e) => {
+  const btn = e.target.closest('.roa-color-chip');
+  if (!btn) return;
+
+  colorGrid.querySelectorAll('.roa-color-chip').forEach((c) => c.classList.remove('is-active'));
+  btn.classList.add('is-active');
+
+  selectedColor = btn.dataset.color || selectedColor;
+  if (selectedColorEl) selectedColorEl.textContent = selectedColor;
+
+  const targetHref = btn.dataset.href;
+  if (targetHref) {
+    const targetUrl = new URL(targetHref, window.location.href);
+    const currentUrl = new URL(window.location.href);
+    if (targetUrl.href !== currentUrl.href) {
+      window.location.href = targetUrl.href;
     }
-  });
+  }
+});
 
   // 장바구니 렌더 & 담기
   function renderCart() {

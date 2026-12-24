@@ -1,23 +1,29 @@
 (() => {
-  const unitPriceEl = document.getElementById('unitPrice');
-  const totalPriceEl = document.getElementById('totalPrice');
-  const qtyInput = document.getElementById('qtyInput');
-  const qtyMinus = document.getElementById('qtyMinus');
-  const qtyPlus = document.getElementById('qtyPlus');
-  const colorList = document.getElementById('colorList');
-  const colorLabel = document.getElementById('selectedColorLabel');
-  const sizeList = document.getElementById('sizeList');
-  const gallery = document.getElementById('pdpGallery');
-  const galleryMoreBtn = document.getElementById('galleryMoreBtn');
-  const toastEl = document.getElementById('pdpToast');
+  const galleryGrid = document.getElementById('roaGalleryGrid');
+  const moreBtn = document.getElementById('roaMoreBtn');
+  const sizeGrid = document.getElementById('roaSizeGrid');
+  const selectedSizeEl = document.getElementById('roaSelectedSize');
+  const colorGrid = document.getElementById('roaColorGrid');
+  const selectedColorEl = document.getElementById('roaSelectedColor');
+  const addBtn = document.getElementById('roaAddToCartBtn');
+  const unitPriceEl = document.getElementById('roaUnitPrice');
   const cartBody = document.getElementById('cartItemsBody');
   const cartCountEl = document.getElementById('cartCount');
+  const toastEl = document.getElementById('roaToast');
 
-  const unitPrice = Number(unitPriceEl?.dataset.price || 430000);
-  const maxQty = Number(qtyInput?.max || 3);
-  let selectedColor = '블랙';
-  let selectedSize = '';
-  const cartItems = [];
+  const sizeChartModal = document.getElementById('sizeChartModal');
+  const galleryModal = document.getElementById('galleryModal');
+  const lbImage = document.getElementById('lbImage');
+
+  const productName = 'Gelo Xpore Litetech 20k Shell Jacket';
+  const unitPrice = Number(unitPriceEl?.dataset.price || 1230000);
+  let selectedSize = 'M';
+  let selectedColor = 'Taupe';
+  let currentImg = galleryGrid?.querySelector('img')?.src || '';
+  const cart = [];
+
+  const galleryImgs = Array.from(galleryGrid?.querySelectorAll('img') || []).map((img) => img.src);
+  let lbIndex = 0;
 
   const formatKRW = (n) => `₩${Number(n).toLocaleString('ko-KR')}`;
 
@@ -29,98 +35,61 @@
     showToast._t = setTimeout(() => toastEl.classList.remove('is-open'), 1800);
   }
 
-  function updateTotal() {
-    const qty = Math.max(1, Math.min(maxQty, Number(qtyInput?.value) || 1));
-    if (qtyInput) qtyInput.value = qty;
-    if (totalPriceEl) totalPriceEl.textContent = formatKRW(unitPrice * qty);
-  }
-
-  qtyMinus?.addEventListener('click', () => {
-    qtyInput.value = Math.max(1, (Number(qtyInput.value) || 1) - 1);
-    updateTotal();
-  });
-
-  qtyPlus?.addEventListener('click', () => {
-    qtyInput.value = Math.min(maxQty, (Number(qtyInput.value) || 1) + 1);
-    updateTotal();
-  });
-
-  qtyInput?.addEventListener('change', updateTotal);
-
-  colorList?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.pdp-color-item');
-    if (!btn) return;
-    colorList.querySelectorAll('.pdp-color-item').forEach((el) => el.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    selectedColor = btn.dataset.color || '블랙';
-    if (colorLabel) colorLabel.textContent = selectedColor;
-    const firstImg = gallery?.querySelector('img');
-    if (firstImg && btn.dataset.img) firstImg.src = btn.dataset.img;
-  });
-
-  sizeList?.addEventListener('click', (e) => {
-    const btn = e.target.closest('.pdp-size-btn');
-    if (!btn) return;
-    sizeList.querySelectorAll('.pdp-size-btn').forEach((el) => el.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    selectedSize = btn.dataset.size || '';
-  });
-
-  galleryMoreBtn?.addEventListener('click', () => {
-    const expanded = gallery?.classList.toggle('is-expanded');
-    galleryMoreBtn.setAttribute('aria-expanded', String(Boolean(expanded)));
-    galleryMoreBtn.textContent = expanded ? '접기' : '더보기';
-  });
-
-  // 앵커 탭 이동
-  document.querySelectorAll('.pdp-tab, [data-jump]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.dataset.target || btn.dataset.jump;
-      const target = document.getElementById(targetId);
-      if (!target) return;
-      const y = target.getBoundingClientRect().top + window.scrollY - 130;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-      document.querySelectorAll('.pdp-tab').forEach((t) => {
-        t.classList.toggle('is-active', t.dataset.target === targetId);
+  // 탭 전환
+  document.querySelectorAll('.roa-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.tab;
+      document.querySelectorAll('.roa-tab').forEach((t) => t.classList.toggle('is-active', t === tab));
+      document.querySelectorAll('.roa-tab-panel').forEach((p) => {
+        p.classList.toggle('is-active', p.dataset.panel === key);
       });
     });
   });
 
-  // 정보 드로어 제어
-  const backdrop = document.getElementById('pdpSheetBackdrop');
-  function closeSheets() {
-    document.querySelectorAll('.pdp-sheet').forEach((s) => {
-      s.classList.remove('is-open');
-      s.setAttribute('aria-hidden', 'true');
-    });
-    backdrop?.classList.remove('is-open');
-  }
-
-  document.querySelectorAll('[data-drawer]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      closeSheets();
-      const sheet = document.getElementById(btn.dataset.drawer);
-      if (!sheet) return;
-      sheet.classList.add('is-open');
-      sheet.setAttribute('aria-hidden', 'false');
-      backdrop?.classList.add('is-open');
-    });
+  // 갤러리 더보기
+  moreBtn?.addEventListener('click', () => {
+    const expanded = galleryGrid?.classList.toggle('is-expanded');
+    moreBtn.setAttribute('aria-expanded', String(Boolean(expanded)));
+    moreBtn.textContent = expanded ? 'Show Less' : 'Show More';
   });
 
-  backdrop?.addEventListener('click', closeSheets);
-  document.querySelectorAll('.pdp-sheet-close').forEach((b) => b.addEventListener('click', closeSheets));
+  // 사이즈 선택
+  sizeGrid?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.roa-size-chip:not(.is-unavailable)');
+    if (!btn) return;
+    sizeGrid.querySelectorAll('.roa-size-chip').forEach((c) => c.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    selectedSize = btn.dataset.size || 'M';
+    if (selectedSizeEl) selectedSizeEl.textContent = selectedSize;
+  });
 
+  // 컬러 선택
+  colorGrid?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.roa-color-chip');
+    if (!btn) return;
+    colorGrid.querySelectorAll('.roa-color-chip').forEach((c) => c.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    selectedColor = btn.dataset.color || 'Taupe';
+    if (selectedColorEl) selectedColorEl.textContent = selectedColor;
+    if (btn.dataset.img) {
+      currentImg = btn.dataset.img;
+      const firstImg = galleryGrid?.querySelector('img');
+      if (firstImg) firstImg.src = currentImg;
+    }
+  });
+
+  // 장바구니 렌더 & 담기
   function renderCart() {
     if (!cartBody) return;
-    const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
-    if (cartCountEl) cartCountEl.textContent = String(totalCount);
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    if (cartCountEl) cartCountEl.textContent = String(totalQty);
 
-    if (!cartItems.length) {
+    if (!cart.length) {
       cartBody.innerHTML = '<p class="drawer-empty">장바구니에 담긴 상품이 없습니다.</p>';
       return;
     }
 
-    cartBody.innerHTML = cartItems
+    cartBody.innerHTML = cart
       .map(
         (item) => `
         <div style="padding:12px 0;border-bottom:1px solid #e5e5e5;font-size:13px;">
@@ -133,37 +102,74 @@
       .join('');
   }
 
-  function validateAndAdd(openDrawer) {
-    if (!selectedSize) {
-      showToast('사이즈를 선택해 주세요.');
-      return;
+  addBtn?.addEventListener('click', () => {
+    const existing = cart.find((i) => i.color === selectedColor && i.size === selectedSize);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ name: productName, color: selectedColor, size: selectedSize, qty: 1 });
     }
-    const qty = Math.max(1, Math.min(maxQty, Number(qtyInput?.value) || 1));
-    cartItems.push({ name: '컨투어 크롭 다운 자켓', color: selectedColor, size: selectedSize, qty });
     renderCart();
-    showToast('장바구니에 담았습니다.');
+    showToast('Added to cart');
 
-    if (openDrawer) {
-      const cartDrawer = document.getElementById('cartDrawer');
-      const drawerBackdrop = document.getElementById('drawerBackdrop');
-      cartDrawer?.classList.add('open', 'is-open');
-      cartDrawer?.setAttribute('aria-hidden', 'false');
-      drawerBackdrop?.classList.add('open', 'is-open');
-    }
-  }
-
-  document.getElementById('addToCartBtn')?.addEventListener('click', () => validateAndAdd(true));
-  document.getElementById('buyNowBtn')?.addEventListener('click', () => validateAndAdd(false));
-
-  document.getElementById('wishBtn')?.addEventListener('click', () => showToast('관심상품에 등록되었습니다.'));
-  document.getElementById('copyUrlBtn')?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-    } catch (_) {
-      // 로컬 파일 환경 폴백
-    }
-    showToast('링크가 복사되었습니다.');
+    const drawer = document.getElementById('cartDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    drawer?.classList.add('open', 'is-open');
+    drawer?.setAttribute('aria-hidden', 'false');
+    backdrop?.classList.add('open', 'is-open');
   });
 
-  updateTotal();
+  // Size chart 모달 & cm/inch 변환
+  const openModal = (el) => {
+    el?.classList.add('is-open');
+    el?.setAttribute('aria-hidden', 'false');
+  };
+  const closeModals = () => {
+    [sizeChartModal, galleryModal].forEach((el) => {
+      el?.classList.remove('is-open');
+      el?.setAttribute('aria-hidden', 'true');
+    });
+  };
+
+  document.getElementById('openSizeChartBtn')?.addEventListener('click', () => openModal(sizeChartModal));
+  document.querySelectorAll('[data-close-modal]').forEach((el) => el.addEventListener('click', closeModals));
+
+  document.querySelectorAll('.roa-unit-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const unit = btn.dataset.unit;
+      document.querySelectorAll('.roa-unit-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      document.querySelectorAll('#roaSizeTable tbody tr').forEach((tr) => {
+        const vals = (unit === 'in' ? tr.dataset.in : tr.dataset.cm || '').split(',');
+        const tds = tr.querySelectorAll('td');
+        vals.forEach((v, idx) => {
+          if (tds[idx + 1]) tds[idx + 1].textContent = v;
+        });
+      });
+    });
+  });
+
+  // 갤러리 라이트박스
+  galleryGrid?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.roa-photo');
+    if (!btn || !lbImage) return;
+    lbIndex = Number(btn.dataset.index || 0);
+    lbImage.src = galleryImgs[lbIndex] || currentImg;
+    openModal(galleryModal);
+  });
+
+  document.getElementById('lbPrev')?.addEventListener('click', () => {
+    if (!galleryImgs.length || !lbImage) return;
+    lbIndex = (lbIndex - 1 + galleryImgs.length) % galleryImgs.length;
+    lbImage.src = galleryImgs[lbIndex];
+  });
+
+  document.getElementById('lbNext')?.addEventListener('click', () => {
+    if (!galleryImgs.length || !lbImage) return;
+    lbIndex = (lbIndex + 1) % galleryImgs.length;
+    lbImage.src = galleryImgs[lbIndex];
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModals();
+  });
 })();

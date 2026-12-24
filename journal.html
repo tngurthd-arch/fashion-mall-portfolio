@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal — Snow Peak Apparel</title>
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    .journal-page-main {
+      padding-top: 112px;
+      padding-bottom: 96px;
+    }
+
+    .journal-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .journal-breadcrumb {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .journal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .journal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+
+    .journal-tab {
+      position: relative;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-sub);
+      padding-bottom: 6px;
+    }
+
+    .journal-tab.is-active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .journal-tab.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--text);
+    }
+
+    .journal-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .journal-search,
+    .journal-select {
+      font: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+
+    .journal-search {
+      width: 220px;
+    }
+
+    .journal-lead-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gutter);
+      margin-bottom: 48px;
+    }
+
+    .journal-archive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .editorial-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .editorial-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #eceeef;
+      overflow: hidden;
+    }
+
+    .journal-lead-grid .editorial-media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .editorial-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.35s ease;
+    }
+
+    .editorial-card:hover .editorial-media img {
+      transform: scale(1.03);
+    }
+
+    .editorial-meta {
+      padding-top: 12px;
+    }
+
+    .editorial-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .editorial-tag-row .is-featured {
+      color: var(--accent-red);
+    }
+
+    .editorial-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .editorial-summary {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .journal-empty {
+      padding: 96px 0;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 1024px) {
+      .journal-lead-grid,
+      .journal-archive-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .journal-lead-grid,
+      .journal-archive-grid {
+        grid-template-columns: 1fr;
+      }
+      .journal-search {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header -->
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="header-inner">
+      <a href="./index.html" class="logo" aria-label="Home">
+        <img src="./assets/images/logo.svg" alt="Snow Peak" class="logo-img" />
+      </a>
+
+      <nav class="gnb" aria-label="메인 카테고리">
+        <div class="nav-item" data-menu="men">
+          <a href="./category.html?cat=men" class="nav-link">MEN</a>
+        </div>
+        <div class="nav-item" data-menu="women">
+          <a href="./category.html?cat=women" class="nav-link">WOMEN</a>
+        </div>
+        <div class="nav-item is-active" data-menu="journal">
+          <a href="./journal.html" class="nav-link">Journal</a>
+        </div>
+        <div class="nav-item" data-menu="about">
+          <a href="./index.html#lookbook" class="nav-link">About</a>
+        </div>
+        <div class="nav-item" data-menu="goldwin0">
+          <a href="./category.html?cat=gear" class="nav-link">Gear</a>
+        </div>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" class="icon-btn" id="searchToggleBtn" aria-label="검색">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="마이페이지">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="cartOpenBtn" aria-label="장바구니">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-menu" id="megaMenu" aria-hidden="true">
+      <div class="mega-menu-inner" id="megaMenuInner"></div>
+    </div>
+  </header>
+
+  <!-- 2. Journal Main -->
+  <main class="journal-page-main">
+    <div class="section-inner">
+      <div class="journal-top-bar">
+        <div>
+          <div class="journal-breadcrumb">
+            <a href="./index.html">Home</a>
+            <span>/</span>
+            <span id="journalBreadcrumb">Journal</span>
+          </div>
+          <h1 class="section-title" style="margin-bottom:0;">Journal</h1>
+        </div>
+        <span id="journalCount" style="font-size:13px; color:var(--text-sub);">0 stories</span>
+      </div>
+
+      <div class="journal-controls">
+        <nav class="journal-tabs" id="journalTabs" aria-label="저널 카테고리">
+          <button type="button" class="journal-tab is-active" data-type="all">All</button>
+          <button type="button" class="journal-tab" data-type="story">Story</button>
+          <button type="button" class="journal-tab" data-type="lookbook">Lookbook</button>
+          <button type="button" class="journal-tab" data-type="campaign">Campaign</button>
+          <button type="button" class="journal-tab" data-type="projects">Projects</button>
+        </nav>
+
+        <div class="journal-tools">
+          <input type="search" id="journalSearch" class="journal-search" placeholder="시즌, 키워드 검색" aria-label="저널 검색" />
+          <select id="journalSeason" class="journal-select" aria-label="시즌 필터">
+            <option value="all">전체 시즌</option>
+            <option value="2027 S/S">2027 S/S</option>
+            <option value="2026 A/W">2026 A/W</option>
+            <option value="2026 S/S">2026 S/S</option>
+            <option value="2025 A/W">2025 A/W</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="journal-lead-grid" id="journalLeadGrid"></div>
+      <div class="journal-archive-grid" id="journalArchiveGrid"></div>
+      <div class="journal-empty" id="journalEmpty" hidden>일치하는 저널 또는 아카이브가 없습니다.</div>
+    </div>
+  </main>
+
+  <!-- 3. Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Snowpeak Apparel</span>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Order Status</a></li>
+              <li><a href="#">Shipping &amp; Returns</a></li>
+              <li><a href="#">Start a Return</a></li>
+              <li><a href="#">Repair Service</a></li>
+              <li><a href="#">Stores</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <ul>
+              <li><a href="#">Instagram / Seoul</a></li>
+              <li><a href="#">Instagram / Global</a></li>
+              <li><a href="#">YouTube</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p>감성코퍼레이션 주식회사</p>
+        <p>대표이사 : 김호선</p>
+        <p>통신판매업신고번호 : 2019-서울서초-0483 | 사업자등록번호 : 105-81-66548</p>
+        <p>주소 : 서울특별시 서초구 방배로 162 4층(방배동, 예광빌딩)</p>
+        <p>대표번호 : 02-3140-1004 | 이메일: <a href="mailto:contact@snowpeak.co.kr">contact@snowpeak.co.kr</a></p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#">Company</a>
+        <a href="#">All Policies</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Accessibility Policy</a>
+        <a href="#"><strong>개인정보처리방침</strong></a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Privacy Requests</a>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © Gamsung Corp. All Rights Reserved.</p>
+        <p>Country : <a href="#">Korea</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 더미 장바구니 드로어 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Shopping Bag</h3>
+      <button type="button" id="cartCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-empty">장바구니에 담긴 상품이 없습니다.</p>
+    </div>
+  </aside>
+
+  <script src="./js/main.js"></script>
+  <script src="./js/journal.js"></script>
+</body>
+</html>

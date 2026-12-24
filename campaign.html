@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Feature — Snow Peak Apparel</title>
+  <!-- Pretendard 웹폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    .feature-hero {
+      position: relative;
+      height: 68vh;
+      min-height: 460px;
+      max-height: 760px;
+      overflow: hidden;
+      background: #151515;
+    }
+
+    .feature-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    .feature-hero-dim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.25));
+    }
+
+    .feature-hero-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 56px;
+      color: #ffffff;
+    }
+
+    .feature-kicker {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+
+    .feature-hero-inner h1 {
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .feature-hero-inner p {
+      font-size: 15px;
+      opacity: 0.9;
+      max-width: 640px;
+    }
+
+    .feature-bar {
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      position: sticky;
+      top: 64px;
+      z-index: 20;
+    }
+
+    .feature-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .feature-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+
+    .feature-tab {
+      position: relative;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+      padding-bottom: 4px;
+    }
+
+    .feature-tab.is-active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .feature-tab.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--text);
+    }
+
+    .feature-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .feature-select {
+      font: inherit;
+      font-size: 12px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .feature-note {
+      padding: 48px 0 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .feature-note h2 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .feature-note p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-sub);
+    }
+
+    .feature-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      padding-left: 24px;
+      border-left: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .feature-specs dt {
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .feature-specs dd {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .feature-look-strip {
+      margin-top: 72px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .feature-look-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+
+    .feature-look-card {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #eceeef;
+    }
+
+    .feature-look-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    @media (max-width: 900px) {
+      .feature-note {
+        grid-template-columns: 1fr;
+      }
+      .feature-specs {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+      .feature-look-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header -->
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="header-inner">
+      <a href="./index.html" class="logo" aria-label="Home">
+        <img src="./assets/images/logo.svg" alt="Snow Peak" class="logo-img" />
+      </a>
+
+      <nav class="gnb" aria-label="메인 카테고리">
+        <div class="nav-item" data-menu="men">
+          <a href="./category.html?cat=men" class="nav-link">MEN</a>
+        </div>
+        <div class="nav-item" data-menu="women">
+          <a href="./category.html?cat=women" class="nav-link">WOMEN</a>
+        </div>
+        <div class="nav-item" data-menu="journal">
+          <a href="./journal.html" class="nav-link">Journal</a>
+        </div>
+        <div class="nav-item is-active" data-menu="about">
+          <a href="./campaign.html" class="nav-link">Feature</a>
+        </div>
+        <div class="nav-item" data-menu="goldwin0">
+          <a href="./category.html?cat=gear" class="nav-link">Gear</a>
+        </div>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" class="icon-btn" aria-label="검색">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="마이페이지">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="cartOpenBtn" aria-label="장바구니">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-menu" id="megaMenu" aria-hidden="true">
+      <div class="mega-menu-inner" id="megaMenuInner"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 기획전 히어로 -->
+    <section class="feature-hero">
+      <img id="featureHeroImg" src="./assets/images/banner2.jpg" alt="Fall Winter 26 Special Feature" />
+      <div class="feature-hero-dim"></div>
+      <div class="section-inner feature-hero-inner">
+        <span class="feature-kicker" id="featureKicker">SPECIAL EXHIBITION · 2026 FW</span>
+        <h1 id="featureTitle">Fall Winter 26 Technical Edit</h1>
+        <p id="featureSubtitle">2L 쉘·윈드스토퍼·초경량 구스다운을 한데 모은 시즌 큐레이션</p>
+      </div>
+    </section>
+
+    <!-- 3. 기획전 탭 & 정렬 바 -->
+    <div class="feature-bar">
+      <div class="section-inner feature-bar-inner">
+        <nav class="feature-tabs" id="featureTabs" aria-label="기획전 테마"></nav>
+        <div class="feature-meta-right">
+          <span id="featureCount">0 items</span>
+          <select id="featureSort" class="feature-select" aria-label="정렬">
+            <option value="featured">추천순</option>
+            <option value="price-asc">낮은 가격순</option>
+            <option value="price-desc">높은 가격순</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 기획전 노트 & 상품 그리드 -->
+    <section class="collection-section">
+      <div class="section-inner">
+        <div class="feature-note">
+          <div>
+            <h2 id="featureNoteTitle">레이어링 밀도로 나누는 겨울 아우터</h2>
+            <p id="featureNoteDesc">도심 출퇴근부터 저온 캠핑까지 커버할 수 있도록 방풍 멤브레인과 경량 충진재 라인업을 묶었습니다.</p>
+          </div>
+          <dl class="feature-specs">
+            <div>
+              <dt>PERIOD</dt>
+              <dd id="featurePeriod">2026.11 – 2027.02</dd>
+            </div>
+            <div>
+              <dt>BENEFIT</dt>
+              <dd>시즌 신상 회원 혜택 적용</dd>
+            </div>
+            <div>
+              <dt>SHIPPING</dt>
+              <dd>전 제품 무료 배송</dd>
+            </div>
+            <div>
+              <dt>ARCHIVE</dt>
+              <dd><a href="./journal.html" style="text-decoration:underline;">Journal 보기</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="product-grid-4" id="featureGrid" style="margin-top: 24px;"></div>
+
+        <!-- 5. 연관 룩북 스트립 -->
+        <div class="feature-look-strip">
+          <h2 class="section-title">Campaign Frames</h2>
+          <div class="feature-look-grid">
+            <a href="./journal.html" class="feature-look-card">
+              <img src="./assets/images/lookbook-sub-1.jpg" alt="Campaign frame 1" />
+            </a>
+            <a href="./journal.html" class="feature-look-card">
+              <img src="./assets/images/lookbook-sub-2.jpg" alt="Campaign frame 2" />
+            </a>
+            <a href="./journal.html" class="feature-look-card">
+              <img src="./assets/images/lookbook-sub-3.jpg" alt="Campaign frame 3" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Snowpeak Apparel</span>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Order Status</a></li>
+              <li><a href="#">Shipping &amp; Returns</a></li>
+              <li><a href="#">Repair Service</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <ul>
+              <li><a href="#">Instagram / Seoul</a></li>
+              <li><a href="#">Instagram / Global</a></li>
+              <li><a href="#">YouTube</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p>감성코퍼레이션 주식회사</p>
+        <p>대표이사 : 김호선</p>
+        <p>통신판매업신고번호 : 2019-서울서초-0483 | 사업자등록번호 : 105-81-66548</p>
+        <p>주소 : 서울특별시 서초구 방배로 162 4층(방배동, 예광빌딩)</p>
+        <p>대표번호 : 02-3140-1004 | 이메일: <a href="mailto:contact@snowpeak.co.kr">contact@snowpeak.co.kr</a></p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © Gamsung Corp. All Rights Reserved.</p>
+        <p>Country : <a href="#">Korea</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 더미 장바구니 드로어 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Shopping Bag</h3>
+      <button type="button" id="cartCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-empty">장바구니에 담긴 상품이 없습니다.</p>
+    </div>
+  </aside>
+
+  <script src="./js/main.js"></script>
+  <script src="./js/campaign.js"></script>
+</body>
+</html>

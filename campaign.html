@@ -4,22 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Special Feature — Snow Peak Apparel</title>
-  <!-- Pretendard 웹폰트 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <style>
-    /* 1. 레퍼런스 스타일 스와이프 기획전 스테이지 */
-    .editorial-stage-wrap {
-      padding-top: 64px; /* 고정 헤더 높이 대응 */
-      background: #0d0f0e;
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0d0c;
       color: #ffffff;
     }
 
-    .editorial-stage {
+    /* 헤더는 풀스크린 위에 투명/반투명으로 얹기 */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(11, 13, 12, 0.35);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* 화면 100% 풀 스와이프 스테이지 */
+    .full-feature {
       position: relative;
-      height: calc(100vh - 64px);
-      min-height: 540px;
-      max-height: 920px;
+      width: 100vw;
+      height: 100vh;
       overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
@@ -27,302 +43,106 @@
       cursor: grab;
     }
 
-    .editorial-stage.is-dragging {
+    .full-feature.is-dragging {
       cursor: grabbing;
     }
 
-    .editorial-track {
+    .full-track {
       display: flex;
+      width: 100%;
       height: 100%;
-      gap: 10px;
-      padding: 0 10px;
       will-change: transform;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .editorial-stage.is-dragging .editorial-track {
+    .full-feature.is-dragging .full-track {
       transition: none;
     }
 
-    /* 메인 컷 + 우측 다음 컷이 살짝 보이는 리듬 */
-    .editorial-slide {
+    .full-slide {
       position: relative;
-      flex: 0 0 78%;
-      height: 100%;
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100vh;
       overflow: hidden;
-      background: #171a18;
+      background: #121413;
     }
 
-    .editorial-slide:last-child {
-      flex: 0 0 100%;
-    }
-
-    .editorial-slide img {
+    .full-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
       pointer-events: none;
-      filter: saturate(0.92) contrast(1.03);
+      display: block;
     }
 
-    .editorial-slide::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 28%),
-        linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 36%);
-      pointer-events: none;
-    }
-
-    /* 좌상단 미니멀 크레딧 / 타이틀 배지 */
-    .editorial-hud-top {
-      position: absolute;
-      top: 18px;
+    /* 좌상단 최소 타이틀 */
+    .full-title {
+      position: fixed;
+      top: 78px;
       left: 20px;
-      right: 20px;
-      z-index: 12;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      z-index: 25;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      background: rgba(11, 13, 12, 0.55);
+      backdrop-filter: blur(6px);
+      color: rgba(255, 255, 255, 0.9);
       pointer-events: none;
     }
 
-    .editorial-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(15, 17, 16, 0.68);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f3f5f4;
-      pointer-events: auto;
-    }
-
-    .editorial-counter {
-      padding: 6px 10px;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      background: rgba(15, 17, 16, 0.68);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e6e4;
-    }
-
-    /* 좌우 클릭 네비게이션 (데스크톱에서 은은하게) */
-    .editorial-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 12;
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      background: rgba(12, 14, 13, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(6px);
-      cursor: pointer;
-      opacity: 0.75;
-      transition: opacity 0.2s ease, background 0.2s ease;
-    }
-
-    .editorial-nav:hover {
-      opacity: 1;
-      background: rgba(12, 14, 13, 0.78);
-    }
-
-    .editorial-nav.prev { left: 18px; }
-    .editorial-nav.next { right: 18px; }
-
-    /* 하단 플로팅 필름스트립 (레퍼런스 하단 썸네일 바 재현) */
-    .filmstrip-dock {
-      position: absolute;
+    /* 하단 필름스트립만 플로팅 */
+    .filmstrip {
+      position: fixed;
       left: 50%;
-      bottom: 22px;
+      bottom: 20px;
       transform: translateX(-50%);
-      z-index: 15;
-      max-width: min(92vw, 860px);
-      padding: 6px;
-      background: rgba(12, 14, 13, 0.62);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 30;
       display: flex;
       align-items: center;
       gap: 4px;
+      max-width: min(92vw, 760px);
+      padding: 5px;
+      background: rgba(11, 13, 12, 0.58);
+      backdrop-filter: blur(10px);
       overflow-x: auto;
       scrollbar-width: none;
     }
 
-    .filmstrip-dock::-webkit-scrollbar {
+    .filmstrip::-webkit-scrollbar {
       display: none;
     }
 
-    .filmstrip-thumb {
-      position: relative;
-      flex: 0 0 44px;
-      height: 28px;
-      overflow: hidden;
-      opacity: 0.45;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    .filmstrip button {
+      flex: 0 0 42px;
+      height: 26px;
       padding: 0;
+      border: 1px solid transparent;
       background: #1b1e1c;
+      opacity: 0.45;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.2s ease;
     }
 
-    .filmstrip-thumb img {
+    .filmstrip button img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .filmstrip-thumb:hover {
-      opacity: 0.85;
-    }
-
-    .filmstrip-thumb.is-active {
+    .filmstrip button.is-active {
       flex-basis: 64px;
       opacity: 1;
-      border-color: rgba(255, 255, 255, 0.9);
-    }
-
-    /* 2. 기존 탭 / 노트 / 상품 영역 */
-    .feature-bar {
-      border-bottom: 1px solid var(--border);
-      background: #ffffff;
-      position: sticky;
-      top: 64px;
-      z-index: 20;
-    }
-
-    .feature-bar-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 0;
-    }
-
-    .feature-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 24px;
-    }
-
-    .feature-tab {
-      position: relative;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-sub);
-      padding-bottom: 4px;
-      background: none;
-      border: 0;
-      cursor: pointer;
-    }
-
-    .feature-tab.is-active {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .feature-tab.is-active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1.5px;
-      background: var(--text);
-    }
-
-    .feature-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .feature-select {
-      font: inherit;
-      font-size: 12px;
-      color: var(--text);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      cursor: pointer;
-    }
-
-    .feature-note {
-      padding: 48px 0 12px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: 32px;
-      align-items: start;
-    }
-
-    .feature-note h2 {
-      font-size: 20px;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .feature-note p {
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--text-sub);
-    }
-
-    .feature-specs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px 24px;
-      padding-left: 24px;
-      border-left: 1px solid var(--border);
-      font-size: 12px;
-    }
-
-    .feature-specs dt {
-      color: var(--text-sub);
-      margin-bottom: 3px;
-    }
-
-    .feature-specs dd {
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    @media (max-width: 900px) {
-      .editorial-slide {
-        flex-basis: 88%;
-      }
-      .editorial-nav {
-        display: none;
-      }
-      .feature-note {
-        grid-template-columns: 1fr;
-      }
-      .feature-specs {
-        padding-left: 0;
-        border-left: 0;
-        padding-top: 16px;
-        border-top: 1px solid var(--border);
-      }
+      border-color: #ffffff;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Header -->
   <header class="site-header scrolled" id="siteHeader">
     <div class="header-inner">
       <a href="./index.html" class="logo" aria-label="Home">
@@ -330,21 +150,11 @@
       </a>
 
       <nav class="gnb" aria-label="메인 카테고리">
-        <div class="nav-item" data-menu="men">
-          <a href="./category.html?cat=men" class="nav-link">MEN</a>
-        </div>
-        <div class="nav-item" data-menu="women">
-          <a href="./category.html?cat=women" class="nav-link">WOMEN</a>
-        </div>
-        <div class="nav-item" data-menu="journal">
-          <a href="./journal.html" class="nav-link">Journal</a>
-        </div>
-        <div class="nav-item is-active" data-menu="about">
-          <a href="./campaign.html" class="nav-link">Feature</a>
-        </div>
-        <div class="nav-item" data-menu="goldwin0">
-          <a href="./category.html?cat=gear" class="nav-link">Gear</a>
-        </div>
+        <div class="nav-item" data-menu="men"><a href="./category.html?cat=men" class="nav-link">MEN</a></div>
+        <div class="nav-item" data-menu="women"><a href="./category.html?cat=women" class="nav-link">WOMEN</a></div>
+        <div class="nav-item" data-menu="journal"><a href="./journal.html" class="nav-link">Journal</a></div>
+        <div class="nav-item is-active" data-menu="about"><a href="./campaign.html" class="nav-link">Feature</a></div>
+        <div class="nav-item" data-menu="goldwin0"><a href="./category.html?cat=gear" class="nav-link">Gear</a></div>
       </nav>
 
       <div class="header-utils">
@@ -365,121 +175,14 @@
     </div>
   </header>
 
-  <main>
-    <!-- 2. 스와이프 룩북 기획전 스테이지 -->
-    <section class="editorial-stage-wrap" aria-label="기획전 스와이프 룩북">
-      <div class="editorial-stage" id="editorialStage" tabindex="0">
-        <div class="editorial-hud-top">
-          <div class="editorial-badge">
-            <span id="featureKicker">SPECIAL EXHIBITION · 2026 FW</span>
-            <span>/</span>
-            <strong id="featureTitle" style="font-weight:600;">Fall Winter 26 Technical Edit</strong>
-          </div>
-          <div class="editorial-counter" id="editorialCounter">01 / 06</div>
-        </div>
+  <div class="full-title">26 FW SPECIAL FEATURE</div>
 
-        <button type="button" class="editorial-nav prev" id="stagePrev" aria-label="이전 컷">‹</button>
-        <button type="button" class="editorial-nav next" id="stageNext" aria-label="다음 컷">›</button>
-
-        <div class="editorial-track" id="editorialTrack"></div>
-
-        <!-- 하단 필름스트립 썸네일 바 -->
-        <div class="filmstrip-dock" id="filmstripDock" role="tablist" aria-label="룩북 썸네일 이동"></div>
-      </div>
-    </section>
-
-    <!-- 3. 기획전 탭 & 정렬 바 -->
-    <div class="feature-bar">
-      <div class="section-inner feature-bar-inner">
-        <nav class="feature-tabs" id="featureTabs" aria-label="기획전 테마"></nav>
-        <div class="feature-meta-right">
-          <span id="featureCount">0 items</span>
-          <select id="featureSort" class="feature-select" aria-label="정렬">
-            <option value="featured">추천순</option>
-            <option value="price-asc">낮은 가격순</option>
-            <option value="price-desc">높은 가격순</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. 기획전 노트 & 상품 그리드 -->
-    <section class="collection-section">
-      <div class="section-inner">
-        <div class="feature-note">
-          <div>
-            <h2 id="featureNoteTitle">레이어링 밀도로 나누는 겨울 아우터</h2>
-            <p id="featureNoteDesc">도심 출퇴근부터 저온 캠핑까지 커버할 수 있도록 방풍 멤브레인과 경량 충진재 라인업을 묶었습니다.</p>
-          </div>
-          <dl class="feature-specs">
-            <div>
-              <dt>PERIOD</dt>
-              <dd id="featurePeriod">2026.11 – 2027.02</dd>
-            </div>
-            <div>
-              <dt>BENEFIT</dt>
-              <dd>시즌 신상 회원 혜택 적용</dd>
-            </div>
-            <div>
-              <dt>SHIPPING</dt>
-              <dd>전 제품 무료 배송</dd>
-            </div>
-            <div>
-              <dt>ARCHIVE</dt>
-              <dd><a href="./journal.html" style="text-decoration:underline;">Journal 보기</a></dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="product-grid-4" id="featureGrid" style="margin-top: 24px;"></div>
-      </div>
-    </section>
+  <main class="full-feature" id="fullFeature" tabindex="0">
+    <div class="full-track" id="fullTrack"></div>
   </main>
 
-  <!-- 5. Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <span class="footer-logo">Snowpeak Apparel</span>
-        </div>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h4>Support</h4>
-            <ul>
-              <li><a href="#">Order Status</a></li>
-              <li><a href="#">Shipping &amp; Returns</a></li>
-              <li><a href="#">Repair Service</a></li>
-              <li><a href="#">Contact Us</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Follow Us</h4>
-            <ul>
-              <li><a href="#">Instagram / Seoul</a></li>
-              <li><a href="#">Instagram / Global</a></li>
-              <li><a href="#">YouTube</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
+  <div class="filmstrip" id="filmstrip" aria-label="썸네일 이동"></div>
 
-      <div class="footer-info">
-        <p>감성코퍼레이션 주식회사</p>
-        <p>대표이사 : 김호선</p>
-        <p>통신판매업신고번호 : 2019-서울서초-0483 | 사업자등록번호 : 105-81-66548</p>
-        <p>주소 : 서울특별시 서초구 방배로 162 4층(방배동, 예광빌딩)</p>
-        <p>대표번호 : 02-3140-1004 | 이메일: <a href="mailto:contact@snowpeak.co.kr">contact@snowpeak.co.kr</a></p>
-      </div>
-
-      <div class="footer-bottom">
-        <p>Copyright © Gamsung Corp. All Rights Reserved.</p>
-        <p>Country : <a href="#">Korea</a></p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 더미 장바구니 드로어 -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
     <div class="drawer-header">
@@ -492,131 +195,96 @@
   </aside>
 
   <script src="./js/main.js"></script>
-  <script src="./js/campaign.js"></script>
   <script>
     (() => {
-      const SLIDES = [
-        { src: './assets/images/banner2.jpg', alt: 'Look 01' },
-        { src: './assets/images/lookbook-sub-1.jpg', alt: 'Look 02' },
-        { src: './assets/images/lookbook-sub-2.jpg', alt: 'Look 03' },
-        { src: './assets/images/lookbook-sub-3.jpg', alt: 'Look 04' },
-        { src: './assets/images/banner1.jpg', alt: 'Look 05' },
-        { src: './assets/images/banner3.jpg', alt: 'Look 06' },
+      const IMAGES = [
+        './assets/images/banner2.jpg',
+        './assets/images/lookbook-sub-1.jpg',
+        './assets/images/lookbook-sub-2.jpg',
+        './assets/images/lookbook-sub-3.jpg',
+        './assets/images/banner1.jpg',
+        './assets/images/banner3.jpg',
       ];
 
-      const stage = document.getElementById('editorialStage');
-      const track = document.getElementById('editorialTrack');
-      const strip = document.getElementById('filmstripDock');
-      const counter = document.getElementById('editorialCounter');
-      const prevBtn = document.getElementById('stagePrev');
-      const nextBtn = document.getElementById('stageNext');
+      const stage = document.getElementById('fullFeature');
+      const track = document.getElementById('fullTrack');
+      const strip = document.getElementById('filmstrip');
 
-      if (!stage || !track || !strip) return;
-
-      let activeIndex = 0;
+      let index = 0;
       let startX = 0;
-      let currentDelta = 0;
-      let isDragging = false;
-      let movedDuringDrag = false;
+      let deltaX = 0;
+      let dragging = false;
+      let moved = false;
 
-      track.innerHTML = SLIDES.map((s) => `
-        <figure class="editorial-slide">
-          <img src="${s.src}" alt="${s.alt}" loading="eager" />
-        </figure>
+      track.innerHTML = IMAGES.map((src, i) => `
+        <div class="full-slide">
+          <img src="${src}" alt="Feature ${i + 1}" />
+        </div>
       `).join('');
 
-      strip.innerHTML = SLIDES.map((s, idx) => `
-        <button type="button" class="filmstrip-thumb ${idx === 0 ? 'is-active' : ''}" data-idx="${idx}" aria-label="${s.alt} 보기">
-          <img src="${s.src}" alt="${s.alt}" />
+      strip.innerHTML = IMAGES.map((src, i) => `
+        <button type="button" data-i="${i}" class="${i === 0 ? 'is-active' : ''}" aria-label="${i + 1}번 이미지">
+          <img src="${src}" alt="" />
         </button>
       `).join('');
 
-      const slideEls = Array.from(track.children);
-      const thumbEls = Array.from(strip.children);
+      const thumbs = [...strip.querySelectorAll('button')];
 
-      function getOffsetForIndex(idx) {
-        if (!slideEls[idx]) return 0;
-        return slideEls[idx].offsetLeft - 10;
+      function go(nextIndex, offsetPx = 0) {
+        index = Math.max(0, Math.min(IMAGES.length - 1, nextIndex));
+        const base = -index * window.innerWidth;
+        track.style.transform = `translate3d(${base + offsetPx}px, 0, 0)`;
+
+        thumbs.forEach((btn, i) => btn.classList.toggle('is-active', i === index));
+        thumbs[index]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
 
-      function render(idx, extraPx = 0) {
-        activeIndex = Math.max(0, Math.min(SLIDES.length - 1, idx));
-        const baseOffset = getOffsetForIndex(activeIndex);
-        track.style.transform = `translate3d(${-(baseOffset - extraPx)}px, 0, 0)`;
-
-        const pad = (n) => String(n).padStart(2, '0');
-        if (counter) counter.textContent = `${pad(activeIndex + 1)} / ${pad(SLIDES.length)}`;
-
-        thumbEls.forEach((btn, i) => {
-          btn.classList.toggle('is-active', i === activeIndex);
-        });
-        thumbEls[activeIndex]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-
-      function onPointerDown(e) {
-        if (e.target.closest('button')) return;
-        isDragging = true;
-        movedDuringDrag = false;
-        startX = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
-        currentDelta = 0;
+      stage.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        deltaX = 0;
         stage.classList.add('is-dragging');
-      }
+      });
 
-      function onPointerMove(e) {
-        if (!isDragging) return;
-        const x = e.clientX ?? e.touches?.[0]?.clientX ?? startX;
-        currentDelta = x - startX;
-        if (Math.abs(currentDelta) > 6) movedDuringDrag = true;
-        render(activeIndex, currentDelta);
-      }
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        deltaX = e.clientX - startX;
+        if (Math.abs(deltaX) > 6) moved = true;
+        go(index, deltaX);
+      });
 
-      function onPointerUp() {
-        if (!isDragging) return;
-        isDragging = false;
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
         stage.classList.remove('is-dragging');
 
-        const threshold = stage.clientWidth * 0.14;
-        if (currentDelta < -threshold && activeIndex < SLIDES.length - 1) {
-          render(activeIndex + 1);
-        } else if (currentDelta > threshold && activeIndex > 0) {
-          render(activeIndex - 1);
-        } else {
-          render(activeIndex);
-        }
-        currentDelta = 0;
-      }
-
-      stage.addEventListener('pointerdown', onPointerDown);
-      window.addEventListener('pointermove', onPointerMove);
-      window.addEventListener('pointerup', onPointerUp);
-
-      // 클릭 시 살짝 넘기기 (드래그가 아니었을 때만)
-      stage.addEventListener('click', (e) => {
-        if (movedDuringDrag || e.target.closest('button') || e.target.closest('.editorial-hud-top')) return;
-        const rect = stage.getBoundingClientRect();
-        if (e.clientX > rect.left + rect.width * 0.65) {
-          render(activeIndex + 1);
-        } else if (e.clientX < rect.left + rect.width * 0.25) {
-          render(activeIndex - 1);
-        }
+        const threshold = window.innerWidth * 0.15;
+        if (deltaX < -threshold && index < IMAGES.length - 1) go(index + 1);
+        else if (deltaX > threshold && index > 0) go(index - 1);
+        else go(index);
+        deltaX = 0;
       });
 
-      prevBtn?.addEventListener('click', () => render(activeIndex - 1));
-      nextBtn?.addEventListener('click', () => render(activeIndex + 1));
+      stage.addEventListener('click', (e) => {
+        if (moved) return;
+        if (e.clientX > window.innerWidth * 0.65) go(index + 1);
+        else if (e.clientX < window.innerWidth * 0.35) go(index - 1);
+      });
 
       strip.addEventListener('click', (e) => {
-        const btn = e.target.closest('.filmstrip-thumb');
+        const btn = e.target.closest('button');
         if (!btn) return;
-        render(Number(btn.dataset.idx));
+        go(Number(btn.dataset.i));
       });
 
-      stage.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') render(activeIndex + 1);
-        if (e.key === 'ArrowLeft') render(activeIndex - 1);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') go(index + 1);
+        if (e.key === 'ArrowLeft') go(index - 1);
       });
 
-      window.addEventListener('resize', () => render(activeIndex));
-      render(0);
+      window.addEventListener('resize', () => go(index));
+      go(0);
     })();
   </script>
 </body>

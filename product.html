@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>컨투어 크롭 다운 자켓 | Snow Peak</title>
+  <title>Gelo Xpore Litetech 20k Shell Jacket | Snow Peak</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="./css/product.css" />
 </head>
-<body>
+<body class="template-product">
+  <!-- 1. Header (기존 메인과 통일) -->
   <header class="site-header scrolled" id="siteHeader">
     <div class="header-inner">
       <a href="./index.html" class="logo" aria-label="Home">
@@ -29,7 +30,7 @@
           <a href="./index.html#lookbook" class="nav-link">About</a>
         </div>
         <div class="nav-item" data-menu="goldwin0">
-          <a href="./index.html#split-banner" class="nav-link">Goldwin 0</a>
+          <a href="./index.html#split-banner" class="nav-link">Gear</a>
         </div>
       </nav>
 
@@ -42,7 +43,7 @@
         </button>
         <button type="button" class="icon-btn" id="cartOpenBtn" aria-label="장바구니">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
-          <span class="cart-badge" id="cartCount">0</span>
+          <span class="roa-cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
@@ -52,274 +53,298 @@
     </div>
   </header>
 
-  <main class="pdp-main">
-    <div class="pdp-wrap">
-      <!-- 좌측: 갤러리 + 상세/USP/리뷰/추천 -->
-      <div class="pdp-left">
-        <div class="pdp-gallery-grid" id="pdpGallery">
-          <figure class="pdp-photo is-visible"><img src="https://cdn.salomon.co.kr/_data/product/202611/09/0a8b4f7c09d64664b62e73576bfc11b1_w1200.webp" alt="컨투어 크롭 다운 자켓 메인" /></figure>
-          <figure class="pdp-photo is-visible"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/31c354fc2d4605bc92a90cb73ec112bd_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 2" /></figure>
-          <figure class="pdp-photo is-visible"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/621ddb984670919d130e590fb0732e06_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 3" /></figure>
-          <figure class="pdp-photo is-visible"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/32e7cfa261b9a0c699b5844ece128754_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 4" /></figure>
-          <figure class="pdp-photo is-visible"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/94cb2b41f799c8353c1fbc9b1f202b07_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 5" /></figure>
-          <figure class="pdp-photo is-visible"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/e77ee47d40bcb5fd4c3569ed02597eff_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 6" /></figure>
-          <figure class="pdp-photo is-extra"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/d7c25980e8c05362a783c5ce0df3c444_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 7" /></figure>
-          <figure class="pdp-photo is-extra"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/c7f59f463966136ff91f4f1739e2cb20_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 8" /></figure>
-          <figure class="pdp-photo is-extra"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/7eacf738c79f33ba224bdcf5ff745000_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 9" /></figure>
-          <figure class="pdp-photo is-extra"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/fcc9ba7f8a90f7066dac545a7f963492_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 10" /></figure>
-          <figure class="pdp-photo is-extra"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/7b33ad862a15c698e61298beef94152a_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 11" /></figure>
-          <figure class="pdp-photo is-extra"><img src="https://cdn.salomon.co.kr/_data/attach/202611/09/d6214cd69d1a310a0800096af06bbb1e_w1200.webp" alt="컨투어 크롭 다운 자켓 컷 12" /></figure>
+  <main class="roa-pdp-main">
+    <div class="roa-pdp-wrap">
+      <!-- 좌측: 2단 갤러리 -->
+      <section class="roa-gallery" aria-label="상품 이미지 갤러리">
+        <div class="roa-gallery-grid" id="roaGalleryGrid">
+          <button type="button" class="roa-photo" data-index="0">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_1.png?v=1791278884&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 1" />
+          </button>
+          <button type="button" class="roa-photo" data-index="1">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_2.png?v=1791278883&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 2" />
+          </button>
+          <button type="button" class="roa-photo" data-index="2">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_3.png?v=1791278884&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 3" />
+          </button>
+          <button type="button" class="roa-photo" data-index="3">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_4.png?v=1791278883&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 4" />
+          </button>
+          <button type="button" class="roa-photo" data-index="4">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_5.png?v=1791278884&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 5" />
+          </button>
+          <button type="button" class="roa-photo" data-index="5">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_6.png?v=1791278884&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 6" />
+          </button>
+          <button type="button" class="roa-photo is-extra" data-index="6">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_7.png?v=1791278885&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 7" />
+          </button>
+          <button type="button" class="roa-photo is-extra" data-index="7">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_8.png?v=1791278884&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 8" />
+          </button>
+          <button type="button" class="roa-photo is-extra" data-index="8">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_10.png?v=1791278887&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 9" />
+          </button>
+          <button type="button" class="roa-photo is-extra" data-index="9">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_11.png?v=1791278885&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket 10" />
+          </button>
         </div>
+        <button type="button" class="roa-more-btn" id="roaMoreBtn" aria-expanded="false">Show More</button>
+      </section>
 
-        <button type="button" class="pdp-more-btn" id="galleryMoreBtn" aria-expanded="false">더보기</button>
-
-        <nav class="pdp-anchor-tabs" aria-label="상세 섹션 이동">
-          <button type="button" class="pdp-tab is-active" data-target="secFeatures">제품 특징</button>
-          <button type="button" class="pdp-tab" data-target="secReviews">리뷰</button>
-          <button type="button" class="pdp-tab" data-target="secRecommend">추천</button>
-        </nav>
-
-        <section class="pdp-section" id="secFeatures">
-          <div class="pdp-notice">
-            <h3>구매 시 유의사항</h3>
-            <ul>
-              <li>컨투어 다운 자켓과 컨투어 크롭 다운 자켓은 퀼팅 수와 디자인에 차이가 있으므로, 상품 이미지 참고 부탁드립니다.</li>
-              <li>천연 다운 충전재의 특성상 일부 어두운 색상의 깃털이 겉감을 통해 비쳐 보일 수 있으며, 이로 인해 해당 부위가 부분적으로 어둡게 보일 수 있습니다.</li>
-              <li>이는 천연 소재 고유의 특성에 따른 자연스러운 현상으로, 오염이나 제품 불량에 해당하지 않습니다.</li>
-            </ul>
-          </div>
-
-          <div class="pdp-usp-head">
-            <h2>컨투어 크롭 다운 자켓</h2>
-            <p>등고선에서 영감을 받은 입체 패턴에 짧은 크롭 기장을 더한 다운 자켓입니다.<br />구스 다운 충전재가 두꺼운 겨울 레이어링 속에서도 체온을 지켜 줍니다.</p>
-          </div>
-
-          <div class="pdp-usp-grid">
-            <article class="pdp-usp-card">
-              <img src="https://cdn.salomon.co.kr/products_usp/261211/LC3003600_1.webp" alt="GOOSE DOWN" />
-              <span class="pdp-usp-kicker">GOOSE DOWN</span>
-              <h3>가벼운 무게로 지키는 보온력</h3>
-              <p>보온력이 뛰어난 구스 다운 충전재를 사용해 기온이 떨어지는 산행 환경에서도 체온을 안정적으로 유지합니다.</p>
-            </article>
-            <article class="pdp-usp-card">
-              <img src="https://cdn.salomon.co.kr/products_usp/261211/LC3003600_2.webp" alt="CONTOUR PATTERN" />
-              <span class="pdp-usp-kicker">CONTOUR PATTERN</span>
-              <h3>보온과 활동성을 함께 잡은 자체 개발 패턴</h3>
-              <p>어깨와 밑단의 트라이앵글 절개가 등고선 절개선과 맞물려, 두꺼운 이너를 겹쳐 입어도 둔해 보이지 않는 실루엣을 만듭니다.</p>
-            </article>
-            <article class="pdp-usp-card">
-              <img src="https://cdn.salomon.co.kr/products_usp/261211/LC3003600_3.webp" alt="RACE FLAG ZIPPER" />
-              <span class="pdp-usp-kicker">RACE FLAG ZIPPER</span>
-              <h3>작은 디테일로 완성한 브랜드 아이덴티티</h3>
-              <p>레이스 플래그 디자인을 지퍼 풀러에 적용해 기능적인 지퍼에 포인트를 더했습니다.</p>
-            </article>
-          </div>
-
-          <div class="pdp-rds">
-            <img src="https://cdn.salomon.co.kr/images/skin/RDS_1000_W.png" alt="RDS 인증 로고" />
-            <div>
-              <h3>Responsible Down Standard</h3>
-              <p>다운 생산 과정 시, 비윤리적인 방법으로 깃털을 채취하거나 강제 급식을 하지 않고, 모든 유통과정을 추적하여 동물 복지를 준수한 인증 제품입니다.</p>
-              <p class="pdp-rds-meta">
-                <span><strong>인증기준</strong> : RDS</span>
-                <span><strong>인증기관</strong> : Control Union</span>
-                <span><strong>인증번호</strong> : CU1326837</span>
-                <span>Responsible Down.org</span>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section class="pdp-section" id="secReviews">
-          <div class="pdp-section-head">
-            <h2>리뷰</h2>
-            <span class="pdp-rating-summary">★ 4.9 · 215개 리뷰</span>
-          </div>
-          <div class="pdp-review-list">
-            <article class="pdp-review-card">
-              <div class="pdp-review-top"><strong>김**</strong><span>블랙 / S</span><span>★★★★★</span></div>
-              <p>크롭 기장이라 하이웨이스트 팬츠랑 매치하기 좋고 구스 다운이라 가벼운데 따뜻합니다.</p>
-            </article>
-            <article class="pdp-review-card">
-              <div class="pdp-review-top"><strong>이**</strong><span>블랙 / M</span><span>★★★★★</span></div>
-              <p>두꺼운 니트 위에 입어도 어깨 절개 패턴 덕분인지 부해 보이지 않습니다.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="pdp-section" id="secRecommend">
-          <div class="pdp-section-head">
-            <h2>추천</h2>
-          </div>
-          <div class="pdp-rec-grid">
-            <a class="pdp-rec-card" href="./product.html">
-              <div class="pdp-rec-thumb"><img src="https://cdn.salomon.co.kr/_data/product/202612/09/b1ae5377ddbdaa76f65d6374249fab30.png" alt="XT-6 GTX" /></div>
-              <p class="pdp-rec-name">XT-6 GTX</p>
-              <p class="pdp-rec-price">₩295,000</p>
-            </a>
-            <a class="pdp-rec-card" href="./product.html">
-              <div class="pdp-rec-thumb"><img src="https://cdn.salomon.co.kr/_data/product/202612/09/466cbf5d4f70f5dbbe66b4bf0a0edd03.png" alt="XT-위스퍼" /></div>
-              <p class="pdp-rec-name">XT-위스퍼</p>
-              <p class="pdp-rec-price">₩230,000</p>
-            </a>
-            <a class="pdp-rec-card" href="./product.html">
-              <div class="pdp-rec-thumb"><img src="https://cdn.salomon.co.kr/_data/product/202612/09/632fd4cc233522e5cedfba2c72fbc981.png" alt="트레일블레이저 10" /></div>
-              <p class="pdp-rec-name">트레일블레이저 10</p>
-              <p class="pdp-rec-price">₩100,000</p>
-            </a>
-            <a class="pdp-rec-card" href="./product.html">
-              <div class="pdp-rec-thumb"><img src="https://cdn.salomon.co.kr/_data/product/202611/09/c0a620223058dee1d3e37be3b868737c.jpg" alt="컨투어 다운 자켓" /></div>
-              <p class="pdp-rec-name">컨투어 다운 자켓</p>
-              <p class="pdp-rec-price">₩470,000</p>
-            </a>
-          </div>
-        </section>
-      </div>
-
-      <!-- 우측: 스티키 구매 패널 -->
-      <aside class="pdp-right">
-        <div class="pdp-sticky">
-          <div class="pdp-badge-row">
-            <span class="pdp-badge">BEST</span>
-            <div class="pdp-actions-inline">
-              <button type="button" class="pdp-link-btn" id="wishBtn">관심상품</button>
-              <button type="button" class="pdp-link-btn" id="copyUrlBtn">공유하기</button>
+      <!-- 우측: 스티키 구매/옵션/탭 패널 -->
+      <aside class="roa-panel">
+        <div class="roa-sticky">
+          <div class="roa-price-row">
+            <span class="roa-label">Price</span>
+            <div class="roa-price-box">
+              <strong class="roa-price" id="roaUnitPrice" data-price="1230000">₩1,230,000</strong>
+              <span class="roa-tax">Prices Include All Taxes and Duties</span>
             </div>
           </div>
 
-          <h1 class="pdp-title">컨투어 크롭 다운 자켓</h1>
-          <p class="pdp-price" id="unitPrice" data-price="430000">₩430,000</p>
+          <nav class="roa-breadcrumb" aria-label="breadcrumbs">
+            <a href="./index.html">Home</a>
+            <span>›</span>
+            <a href="./index.html#fw26">Ready To Wear</a>
+            <span>›</span>
+            <span>Gelo Xpore Litetech 20k Shell Jacket</span>
+          </nav>
 
-          <div class="pdp-review-meta">
-            <span>★★★★★</span>
-            <button type="button" class="pdp-link-btn" data-jump="secReviews">215개 리뷰</button>
-          </div>
+          <h1 class="roa-title">Gelo Xpore Litetech 20k Shell Jacket</h1>
 
-          <p class="pdp-summary">
-            입는 순간의 보온감에 집중하고, 자연의 흐름을 담은 절개선과 레이스 플래그 디테일로 탐험 정신을 표현한 시그니처 다운
+          <p class="roa-desc">
+            Built for cold-weather performance, this waterproof, breathable jacket blends technical innovation with functional design. Made from lightweight recycled Xpore® LiteTech 2.5-layer nylon (20K water column), it ensures full protection and comfort. The 100% recycled Comfortemp® WA 150R insulation provides lightweight warmth and easy care. Its boxy fit allows easy layering, with fully taped seams, adjustable hood, hem, cuffs, and underarm vents for temperature control.
           </p>
 
-          <!-- 컬러 선택 -->
-          <div class="pdp-opt-block">
-            <div class="pdp-opt-head">
-              <span>컬러</span>
-              <strong id="selectedColorLabel">블랙</strong>
+          <!-- 정보 탭 -->
+          <div class="roa-tabs">
+            <div class="roa-tab-list" role="tablist">
+              <button type="button" class="roa-tab is-active" role="tab" data-tab="details">Details</button>
+              <button type="button" class="roa-tab" role="tab" data-tab="size_and_fit">Size and fit</button>
+              <button type="button" class="roa-tab" role="tab" data-tab="composition">Composition</button>
+              <button type="button" class="roa-tab" role="tab" data-tab="made">Made In</button>
+              <button type="button" class="roa-tab" role="tab" data-tab="shipping">Shipping</button>
             </div>
-            <div class="pdp-color-list" id="colorList">
-              <button type="button" class="pdp-color-item" data-color="화이트" data-img="https://cdn.salomon.co.kr/_data/product/202612/04/5c271788a61b9fffa27e7ae9d13f4ceb_w600.webp">
-                <img src="https://cdn.salomon.co.kr/_data/product/202612/04/5c271788a61b9fffa27e7ae9d13f4ceb_w600.webp" alt="화이트" />
+            <div class="roa-tab-panels">
+              <div class="roa-tab-panel is-active" data-panel="details">
+                <p>• Xpore® LiteTech 2.5L shell, 20K waterproof &amp; breathable<br />• Comfortemp® WA 150R 100% recycled insulation<br />• Lightweight, durable, fully taped seams<br />• Boxy fit, adjustable hood, hem and cuffs<br />• Reinforced shoulders and elbows<br />• Underarm vents, Lycra® cuff gloves<br />• Multiple pockets including skipass and mesh<br />• Reflective details and ROA logos</p>
+              </div>
+              <div class="roa-tab-panel" data-panel="size_and_fit">
+                <p>Male Model is 6ft 2in/1.89m with 35"/90cm chest and wears size M.</p>
+              </div>
+              <div class="roa-tab-panel" data-panel="composition">
+                <p>Self: 100% Nylon Lining: 85% Nylon 15% Polyester Padding: 100% Polyester</p>
+              </div>
+              <div class="roa-tab-panel" data-panel="made">
+                <p>China</p>
+              </div>
+              <div class="roa-tab-panel" data-panel="shipping">
+                <p>Worldwide Express Shipping 2-5 days. Europe Express Shipping 1-2 days. Europe Standard Shipping 2-5 days.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technologies -->
+          <div class="roa-tech-links">
+            <span class="roa-opt-title">Technologies</span>
+            <div class="roa-tech-thumbs">
+              <a href="#technology_2741942059340" aria-label="X PORE®">
+                <img src="https://www.roa-hiking.com/cdn/shop/files/4_Immagine_2026-06-29_143824.png?v=1782736737&width=110" alt="X PORE®" />
+              </a>
+              <a href="#technology_587042586956" aria-label="Comfortemp®">
+                <img src="https://www.roa-hiking.com/cdn/shop/files/brands-mainpage-comfortemp-1920x1440px.webp?v=1788537128&width=110" alt="Comfortemp®" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Size 옵션 -->
+          <div class="roa-opt-block">
+            <div class="roa-opt-head">
+              <div>
+                <span class="roa-opt-title">Size:</span>
+                <strong id="roaSelectedSize">M</strong>
+              </div>
+              <button type="button" class="roa-size-chart-btn" id="openSizeChartBtn">Size chart</button>
+            </div>
+            <div class="roa-size-grid" id="roaSizeGrid">
+              <button type="button" class="roa-size-chip is-unavailable" data-size="S" disabled>S</button>
+              <button type="button" class="roa-size-chip is-active" data-size="M">M</button>
+              <button type="button" class="roa-size-chip" data-size="L">L</button>
+              <button type="button" class="roa-size-chip" data-size="XL">XL</button>
+            </div>
+          </div>
+
+          <!-- Color 옵션 -->
+          <div class="roa-opt-block">
+            <div class="roa-opt-head">
+              <div>
+                <span class="roa-opt-title">Color:</span>
+                <strong id="roaSelectedColor">Taupe</strong>
+              </div>
+            </div>
+            <div class="roa-color-grid" id="roaColorGrid">
+              <button type="button" class="roa-color-chip is-active" data-color="Taupe" data-img="https://www.roa-hiking.com/cdn/shop/files/2000312504058_1.png?v=1791278884&width=1024">
+                <img src="https://www.roa-hiking.com/cdn/shop/files/2000312504058_1.png?v=1791278884&width=200" alt="Taupe" />
               </button>
-              <button type="button" class="pdp-color-item" data-color="올리브" data-img="https://cdn.salomon.co.kr/_data/product/202611/09/01d1ba6d872f4d1dffa07190e1e2a546_w600.webp">
-                <img src="https://cdn.salomon.co.kr/_data/product/202611/09/01d1ba6d872f4d1dffa07190e1e2a546_w600.webp" alt="올리브" />
-              </button>
-              <button type="button" class="pdp-color-item" data-color="실버" data-img="https://cdn.salomon.co.kr/_data/product/202611/09/1c7c3c9ccfb242ec5428e335d18c7205_w600.webp">
-                <img src="https://cdn.salomon.co.kr/_data/product/202611/09/1c7c3c9ccfb242ec5428e335d18c7205_w600.webp" alt="실버" />
-              </button>
-              <button type="button" class="pdp-color-item is-active" data-color="블랙" data-img="https://cdn.salomon.co.kr/_data/product/202611/09/0a8b4f7c09d64664b62e73576bfc11b1_w1200.webp">
-                <img src="https://cdn.salomon.co.kr/_data/product/202611/09/0a8b4f7c09d64664b62e73576bfc11b1_w600.webp" alt="블랙" />
-              </button>
-              <button type="button" class="pdp-color-item" data-color="초콜렛" data-img="https://cdn.salomon.co.kr/_data/product/202611/09/1002c875ea5defd48d65e7bc45e8b135_w600.webp">
-                <img src="https://cdn.salomon.co.kr/_data/product/202611/09/1002c875ea5defd48d65e7bc45e8b135_w600.webp" alt="초콜렛" />
+              <button type="button" class="roa-color-chip" data-color="Black" data-img="https://www.roa-hiking.com/cdn/shop/files/2000312505048_1.png?v=1791278971&width=1024">
+                <img src="https://www.roa-hiking.com/cdn/shop/files/2000312505048_1.png?v=1791278971&width=200" alt="Black" />
               </button>
             </div>
           </div>
 
-          <!-- 사이즈 선택 -->
-          <div class="pdp-opt-block">
-            <div class="pdp-opt-head">
-              <span>사이즈</span>
-              <button type="button" class="pdp-link-btn" data-drawer="drawerSize">사이즈 가이드</button>
-            </div>
-            <div class="pdp-size-list" id="sizeList">
-              <button type="button" class="pdp-size-btn" data-size="S">S</button>
-              <button type="button" class="pdp-size-btn" data-size="M">M</button>
-              <button type="button" class="pdp-size-btn" data-size="L">L</button>
-              <button type="button" class="pdp-size-btn" data-size="XL">XL</button>
-            </div>
-          </div>
+          <!-- Add to cart -->
+          <button type="button" class="roa-add-btn" id="roaAddToCartBtn">
+            <span class="roa-add-price">
+              <strong id="roaBtnPrice">₩1,230,000</strong>
+              <small>Prices Include All Taxes and Duties</small>
+            </span>
+            <span>Add to cart</span>
+          </button>
 
-          <!-- 수량 & 총 금액 -->
-          <div class="pdp-qty-row">
-            <span>수량</span>
-            <div class="pdp-qty-box">
-              <button type="button" id="qtyMinus" aria-label="수량 감소">−</button>
-              <input type="number" id="qtyInput" value="1" min="1" max="3" />
-              <button type="button" id="qtyPlus" aria-label="수량 증가">+</button>
-            </div>
-          </div>
-
-          <div class="pdp-total-row">
-            <span>총 금액</span>
-            <strong id="totalPrice">₩430,000</strong>
-          </div>
-
-          <div class="pdp-cta-group">
-            <button type="button" class="pdp-btn-outline" id="addToCartBtn">장바구니</button>
-            <button type="button" class="pdp-btn-solid" id="buyNowBtn">바로구매</button>
-          </div>
-
-          <div class="pdp-info-links">
-            <button type="button" data-drawer="drawerSpec">제품 상세 정보</button>
-            <button type="button" data-drawer="drawerDelivery">배송 및 반품</button>
+          <div class="roa-delivery-box">
+            Order now to receive <strong>Dec 29</strong> - <strong>Jan 1</strong>
           </div>
         </div>
       </aside>
     </div>
+
+    <!-- Technology 섹션 -->
+    <section class="roa-section" id="secTechnology">
+      <div class="roa-section-head">
+        <h2>Technology</h2>
+      </div>
+
+      <div class="roa-tech-blocks">
+        <article class="roa-tech-card" id="technology_2741942059340">
+          <div class="roa-tech-copy">
+            <h3>X PORE®</h3>
+            <p>X-Pore® is a next-generation waterproof-breathable membrane that uses nanoporous film technology instead of traditional chemical coatings. With exceptionally high air permeability and no PFCs, it delivers technical protection with a reduced environmental footprint.</p>
+          </div>
+          <div class="roa-tech-focus">
+            <h4>Focus points:</h4>
+            <ul>
+              <li>- Nanoporous membrane for industry-leading breathability.</li>
+              <li>- Waterproof and windproof protection without PFCs.</li>
+              <li>- Ultra-light construction ideal for high-output activities.</li>
+              <li>- Soft, quiet, and comfortable against the skin.</li>
+              <li>- Sustainable design with solvent-free manufacturing.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="roa-tech-card roa-tech-card--media" id="technology_587042586956">
+          <img src="https://www.roa-hiking.com/cdn/shop/files/FPM_Hangtag_Comfortemp_fiberballs_5888470c-903b-4275-89cf-ecce94381140.jpg?v=1782737723&width=720" alt="Comfortemp®" />
+          <div class="roa-tech-copy">
+            <h3>Comfortemp®</h3>
+            <p>Comfortemp® by Freudenberg offers advanced insulation technologies combining comfort, warmth, and breathability. With a wide range of weights and fiber types, Comfortemp® adapts to various applications—from outerwear to sportswear—with sustainability in mind.</p>
+            <h4>Focus points:</h4>
+            <ul>
+              <li>- High thermal insulation with soft comfort.</li>
+              <li>- Breathable, washable, and easy to care for.</li>
+              <li>- Resistant to fiber migration.</li>
+              <li>- Available in multiple weights and fiber types.</li>
+              <li>- Includes options made from 100% recycled polyester.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- You may also like -->
+    <section class="roa-section" id="secRecommendations">
+      <div class="roa-section-head">
+        <h2>You may also like</h2>
+      </div>
+
+      <div class="roa-rec-grid">
+        <a href="./product.html" class="roa-rec-card">
+          <div class="roa-rec-thumb">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312505048_1.png?v=1791278971&width=1024" alt="Gelo Xpore Litetech 20k Shell Jacket" />
+          </div>
+          <p class="roa-rec-name">Gelo Xpore Litetech 20k Shell Jacket</p>
+          <p class="roa-rec-price">₩1,230,000</p>
+        </a>
+        <a href="./product.html" class="roa-rec-card">
+          <div class="roa-rec-thumb">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312520058_1_088b08ab-38a0-4b7e-9210-1b6133214de3.png?v=1791281611&width=1024" alt="Gelo Xpore Litetech 20k Shell Pants" />
+          </div>
+          <p class="roa-rec-name">Gelo Xpore Litetech 20k Shell Pants</p>
+          <p class="roa-rec-price">₩620,000</p>
+        </a>
+        <a href="./product.html" class="roa-rec-card">
+          <div class="roa-rec-thumb">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312521055_1_bf7fde7c-ac86-4239-a619-37b0ed39d528.png?v=1791281756&width=1024" alt="Gelo Xpore Litetech 20k Shell Pants" />
+          </div>
+          <p class="roa-rec-name">Gelo Xpore Litetech 20k Shell Pants</p>
+          <p class="roa-rec-price">₩620,000</p>
+        </a>
+        <a href="./product.html" class="roa-rec-card">
+          <div class="roa-rec-thumb">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312513050_1_c849921f-c4cd-42f1-8866-8856ec5c9b29.png?v=1791280962&width=1024" alt="Mist 3l Xpore Ultra 20k Waterproof Jacket" />
+          </div>
+          <p class="roa-rec-name">Mist 3l Xpore Ultra 20k Waterproof Jacket</p>
+          <p class="roa-rec-price">₩820,000</p>
+        </a>
+        <a href="./product.html" class="roa-rec-card">
+          <div class="roa-rec-thumb">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000312507059_1_a60b3f59-bf0d-4dec-aec3-57b8064c0820.png?v=1791280772&width=1024" alt="Nuna 800 Fill Power Hooded Down Jacket" />
+          </div>
+          <p class="roa-rec-name">Nuna 800 Fill Power Hooded Down Jacket</p>
+          <p class="roa-rec-price">₩850,000</p>
+        </a>
+        <a href="./product.html" class="roa-rec-card">
+          <div class="roa-rec-thumb">
+            <img src="https://www.roa-hiking.com/cdn/shop/files/2000318502187_1.png?v=1790953914&width=1024" alt="Andreas Waterproof Sympatex" />
+          </div>
+          <p class="roa-rec-name">Andreas Waterproof Sympatex</p>
+          <p class="roa-rec-price">₩640,000</p>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <!-- 정보 슬라이드 드로어 -->
-  <div class="pdp-sheet-backdrop" id="pdpSheetBackdrop"></div>
-  <aside class="pdp-sheet" id="drawerSize" aria-hidden="true">
-    <div class="pdp-sheet-head">
-      <h3>사이즈 가이드</h3>
-      <button type="button" class="pdp-sheet-close" aria-label="닫기">✕</button>
-    </div>
-    <div class="pdp-sheet-body">
-      <p class="pdp-sheet-note">단위: cm · 디자인 핏: 루즈</p>
-      <table class="pdp-size-table">
+  <!-- Size Chart 모달 -->
+  <div class="roa-modal" id="sizeChartModal" aria-hidden="true">
+    <div class="roa-modal-backdrop" data-close-modal></div>
+    <div class="roa-modal-card" role="dialog" aria-modal="true" aria-label="Size Chart">
+      <div class="roa-modal-head">
+        <h3>Size conversion</h3>
+        <button type="button" class="roa-modal-close" data-close-modal aria-label="닫기">✕</button>
+      </div>
+      <div class="roa-unit-switch">
+        <button type="button" class="roa-unit-btn is-active" data-unit="cm">cm</button>
+        <button type="button" class="roa-unit-btn" data-unit="in">inches</button>
+      </div>
+      <table class="roa-size-table" id="roaSizeTable">
         <thead>
-          <tr><th>사이즈</th><th>총장</th><th>어깨</th><th>소매</th><th>가슴</th><th>밑단</th><th>화장</th></tr>
+          <tr>
+            <th>Size</th>
+            <th>Sleeve length</th>
+            <th>1/2 Chest width</th>
+            <th>1/2 Hem width</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>S</td><td>56</td><td>48</td><td>58</td><td>110</td><td>107</td><td>82</td></tr>
-          <tr><td>M</td><td>58</td><td>49.5</td><td>59.25</td><td>115</td><td>112</td><td>84</td></tr>
-          <tr><td>L</td><td>60</td><td>51</td><td>60.5</td><td>120</td><td>117</td><td>86</td></tr>
-          <tr><td>XL</td><td>61</td><td>52.5</td><td>60.75</td><td>125</td><td>122</td><td>87</td></tr>
+          <tr data-cm="95,64,58" data-in="37.4,25.2,22.8"><td>S</td><td>95</td><td>64</td><td>58</td></tr>
+          <tr data-cm="97,66,60" data-in="38.2,26,23.6"><td>M</td><td>97</td><td>66</td><td>60</td></tr>
+          <tr data-cm="99,68,62" data-in="39,26.8,24.4"><td>L</td><td>99</td><td>68</td><td>62</td></tr>
+          <tr data-cm="101,70,64" data-in="39.8,27.6,25.2"><td>XL</td><td>101</td><td>70</td><td>64</td></tr>
         </tbody>
       </table>
     </div>
-  </aside>
+  </div>
 
-  <aside class="pdp-sheet" id="drawerSpec" aria-hidden="true">
-    <div class="pdp-sheet-head">
-      <h3>제품 상세 정보</h3>
-      <button type="button" class="pdp-sheet-close" aria-label="닫기">✕</button>
+  <!-- 갤러리 확대 모달 -->
+  <div class="roa-modal" id="galleryModal" aria-hidden="true">
+    <div class="roa-modal-backdrop" data-close-modal></div>
+    <div class="roa-lightbox">
+      <button type="button" class="roa-lightbox-close" data-close-modal aria-label="닫기">✕</button>
+      <button type="button" class="roa-lightbox-nav prev" id="lbPrev" aria-label="이전">‹</button>
+      <img id="lbImage" src="" alt="확대 이미지" />
+      <button type="button" class="roa-lightbox-nav next" id="lbNext" aria-label="다음">›</button>
     </div>
-    <div class="pdp-sheet-body">
-      <dl class="pdp-spec-list">
-        <div><dt>무게</dt><dd>여성 S : 541g</dd></div>
-        <div><dt>소재</dt><dd>외피: 100% 나일론 / 안감 1: 100% 나일론 / 안감 2: 100% 폴리에스터 / 충전재: 100% 폴리에스터</dd></div>
-        <div><dt>충전재</dt><dd>GOOSE 8020 (거위 다운 80% / 페더 20%)</dd></div>
-        <div><dt>필파워</dt><dd>약 650~700FP</dd></div>
-        <div><dt>스타일 코드</dt><dd>S254002HDJN3, S264002HDJN3</dd></div>
-        <div><dt>제조국</dt><dd>베트남</dd></div>
-      </dl>
-    </div>
-  </aside>
-
-  <aside class="pdp-sheet" id="drawerDelivery" aria-hidden="true">
-    <div class="pdp-sheet-head">
-      <h3>배송 및 반품</h3>
-      <button type="button" class="pdp-sheet-close" aria-label="닫기">✕</button>
-    </div>
-    <div class="pdp-sheet-body">
-      <ul class="pdp-policy-list">
-        <li>전 상품 무료 배송 (영업일 기준 1~3일 이내 출고)</li>
-        <li>단순 교환 서비스 미운영 — 반품 후 재구매</li>
-        <li>반품 접수: 수령 후 7일 이내 (단순 변심 왕복 배송비 5,000원)</li>
-      </ul>
-    </div>
-  </aside>
+  </div>
 
   <!-- 기존 장바구니 드로어 -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -333,12 +358,12 @@
     </div>
   </aside>
 
-  <div class="pdp-toast" id="pdpToast" role="status" aria-live="polite"></div>
+  <div class="roa-toast" id="roaToast" role="status" aria-live="polite"></div>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-bottom">
-        <p>© Snow Peak Apparel</p>
+        <p>Copyright © Gamsung Corp. All Rights Reserved.</p>
         <p>Country : <a href="#">Korea</a></p>
       </div>
     </div>
